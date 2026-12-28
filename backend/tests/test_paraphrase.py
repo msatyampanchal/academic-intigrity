@@ -1,6 +1,9 @@
 """Paraphrase detection. Vectors here are made by hand, except in the last test, which uses the real model."""
 
 import hashlib
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -162,3 +165,19 @@ def test_real_model():
     )
     assert a @ a == pytest.approx(1, abs=1e-4)
     assert a @ b > 0.7 > 0.3 > a @ c
+
+
+@pytest.mark.skipif(not (REAL_MODEL / "model.onnx").is_file(), reason="model not installed")
+def test_the_model_library_does_not_report_usage(tmp_path):
+    """Official ONNX Runtime packages create a device ID and contact Microsoft unless told not to."""
+    env = {k: v for k, v in os.environ.items() if k != "ORT_DISABLE_TELEMETRY"}
+    code = (
+        "import sys; from pathlib import Path; from app.engines.similarity.embedding import Embedder; "
+        "Embedder(Path(sys.argv[1]))(['A short sentence.'])"
+    )
+    subprocess.run(
+        [sys.executable, "-c", code, str(REAL_MODEL)],
+        env={**env, "HOME": str(tmp_path), "XDG_CACHE_HOME": str(tmp_path / "cache")},
+        check=True,
+    )
+    assert [p for p in tmp_path.rglob("*") if p.is_file()] == []

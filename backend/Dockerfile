@@ -6,7 +6,7 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev
 COPY app/integrations/model.py /tmp/model.py
 RUN python /tmp/model.py /opt/models
-ENV EMBEDDING_MODEL_PATH=/opt/models/all-MiniLM-L6-v2
+ENV EMBEDDING_MODEL_PATH=/opt/models/all-MiniLM-L6-v2 ORT_DISABLE_TELEMETRY=1
 COPY alembic.ini ./
 COPY migrations migrations
 COPY app app

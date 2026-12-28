@@ -3,12 +3,17 @@
 The model runs locally. No text leaves the machine.
 """
 
+import os
 from functools import cache
 from pathlib import Path
 
 import numpy as np
-import onnxruntime
-from tokenizers import Padding, Tokenizer, Truncation
+
+# The official ONNX Runtime packages report usage to Microsoft unless this is set before the library loads.
+os.environ["ORT_DISABLE_TELEMETRY"] = "1"
+
+import onnxruntime  # noqa: E402
+from tokenizers import Padding, Tokenizer, Truncation  # noqa: E402
 
 MODEL = "all-MiniLM-L6-v2"
 DIMENSIONS = 384
