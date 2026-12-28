@@ -37,7 +37,8 @@ erDiagram
 | Money is exact | Integers in paise or cents |
 | Credit balance cannot drift | An append-only ledger; the balance is its sum, and each entry has a unique idempotency key |
 | A payment event is counted once | Unique `(provider, provider_payment_id)` |
-| Deleted means gone | Title, filename and hash are blanked at once, then the file and its extracted text are destroyed. An empty row remains so the audit trail makes sense |
+| A match names exactly one source | CHECK: either a library source or one of the author's other versions |
+| Deleted means gone | Title, filename and hash are blanked at once, then the file, its extracted text, results and reports are destroyed. An empty row remains so the audit trail makes sense |
 
 ## Conventions
 
@@ -52,10 +53,16 @@ erDiagram
 - `references` is named `manuscript_references`, because `REFERENCES` is a reserved SQL word.
 - Five tables were added: `role_permissions`, `organisation_member_roles`, `user_sessions`, `user_tokens`, `organisation_invitations`.
 
+## Text and positions
+
+Extracted manuscript text is an encrypted file in storage, not a table. `similarity_matches` holds positions only, so the database never contains a manuscript's words. `document_sections` and `document_chunks` exist, as the brief asked, but are unused.
+
+`source_passages` holds the text of openly licensed sources and their fingerprints. Measured with 1,939 articles: 55,622 passages, 187 MB in total, of which the fingerprint index is 112 MB. That is about 100 MB per 1,000 articles.
+
 ## Planned
 
 | Change | When | Why not now |
 |---|---|---|
-| Vector column and HNSW index on `source_passages` and `document_chunks` | Phase 2 | Its size depends on the embedding model, to be chosen by benchmark |
+| Vector column and HNSW index on `source_passages` | With semantic matching | Its size depends on the embedding model, to be chosen by benchmark |
 | Row-level security | Before institutional customers | Isolation is enforced and tested in the API today. RLS adds a second barrier inside the database, and needs a restricted database role |
 | Partitioning of `audit_logs`, `api_usage` and `source_passages` | When size requires it | Adds complexity with no benefit at the current size |

@@ -15,12 +15,14 @@ flowchart LR
   K --> PG
   K --> S
   K --> M[Email]
-  subgraph later [Phases 2 to 5]
-    X[Extraction worker<br/>no network access]
-    E[Analysis engines]
-    P[Report builder]
+  R --> X[Analysis workers<br/>extraction, similarity]
+  X --> PG
+  X --> S
+  A --> P[PDF reports]
+  subgraph later [Phases 3 to 5]
+    E[Other engines]
   end
-  R -.-> X -.-> E -.-> P
+  R -.-> E
   E -.->|only with consent| V[External services]
 ```
 
@@ -34,8 +36,9 @@ It is a **modular monolith with separate workers**, not microservices. One codeb
 |---|---|---|
 | Web app | Pages; passes `/api` to the API so the browser sees one origin and the sign-in cookie can be `SameSite=Strict` | Copies |
 | API | Authentication, authorisation, validation, transactions. No slow work | Copies |
-| Workers | Email, file destruction, retention; later extraction and analysis | Copies, one queue per kind of work |
-| Scheduler | Hourly retention sweep, daily housekeeping | **Exactly one** |
+| Workers | Email, file destruction, retention (`celery` queue) | Copies |
+| Analysis workers | Text extraction and similarity checks (`analysis` queue), kept apart so they never delay email | Copies |
+| Scheduler | Hourly retention sweep, daily housekeeping, restart of stalled checks every 5 minutes | **Exactly one** |
 | PostgreSQL | All records, including results and the audit log | Size, then read replicas |
 | Redis | Queue and rate-limit counters. No permanent data | Size |
 | Storage | Encrypted manuscripts | n/a |
@@ -52,7 +55,13 @@ It is a **modular monolith with separate workers**, not microservices. One codeb
 
 Received → size limit while streaming → type determined from content → malware scan if configured → encrypted with a new key → stored → recorded in one transaction with its audit entry. The API never writes readable manuscript text to disk.
 
-## Analysis (Phases 2 to 5)
+## Text extraction
+
+Runs after each upload, on the analysis queue. The parser is a separate process with no environment variables (so no keys), limits on memory and time, and no permission to write files. It receives the file on standard input and returns text on standard output. **It does not block network access itself.** In production, give analysis workers a network rule that allows only the database, Redis and storage.
+
+The text is stored encrypted beside the file, never in the database. Every finding points to character positions in it.
+
+## Analysis
 
 ```mermaid
 stateDiagram-v2
@@ -71,7 +80,7 @@ stateDiagram-v2
 
 `analysing` stands for a separate status per engine. The full list is `JobStatus` in `backend/app/models/enums.py`.
 
-Every engine follows one contract:
+Every engine follows one contract. Similarity implements the same idea in `engines/similarity/engine.py`, with candidate sources passed in:
 
 ```python
 class Engine(Protocol):
@@ -86,21 +95,27 @@ class Engine(Protocol):
 
 - Engines read a document and return a result. They do not touch the database, so they can be tested, compared and replaced alone.
 - One job per engine: a failure in one does not lose the others.
-- Jobs carry an idempotency key and can safely run twice. Credits are reserved at the start and returned on failure.
+- Jobs carry an idempotency key and can safely run twice. Credits will be reserved at the start and returned on failure (Phase 6).
 - An engine that calls an outside service checks `external_processing` consent first and returns `unavailable` without it.
 
-### Similarity pipeline (Phase 2)
+### Similarity
 
 | Step | Method |
 |---|---|
-| Prepare | Normalise text while keeping original positions; split into sections, paragraphs, sentences; mark quotes, citations and references |
-| Find candidates | PostgreSQL full-text search, word n-gram fingerprints with MinHash and LSH, then vectors in pgvector |
-| Compare | Exact runs, alignment, fuzzy matching, embeddings at passage level |
-| Classify | The nine match classes in `MatchClassification` |
-| Rank | Strength, length, source reliability, publication order, citation status |
-| Score | `words covered by at least one included match ÷ words in scope` |
+| Prepare | Split into words, keeping positions; mark sections, quotations and sentences with a citation |
+| Find candidates | Five-word fingerprints chosen by winnowing, looked up in a PostgreSQL GIN index. Any identical run of 8 words inside one source paragraph is certain to share a fingerprint |
+| Rank | Rare shared wording first, so boilerplate cannot crowd out a real source. The best 300 are compared; if more exist, the result says so |
+| Compare | Identical runs of 4 or more words, joined across edits of up to 6 words. Reported when at least 8 words, and 60% of the passage, are identical |
+| Divide | A match is split where a quotation, a cited sentence or a section ends, so one citation cannot excuse a whole copied page |
+| Score | `distinct words in at least one included match ÷ words in scope` |
 
-The score uses the **union** of matched ranges, so a sentence found in five sources counts once. Semantic-only matches are listed but left out of the headline percentage.
+- A word found in five sources counts once. Changed words are never counted.
+- Leaving out the reference list or front matter removes those words from both sides of the division. Leaving out quoted, cited, common, short or chosen-source matches removes only the match.
+- Exclusions apply when the result is read. The stored result never changes.
+- With nothing to compare against the outcome is `unavailable`; under 100 words it is `inconclusive`. Neither has a percentage.
+- Comparing with the author's other manuscripts is optional and stays in the workspace. A reader who cannot open one of them sees only that a match was hidden.
+
+**Not built:** semantic (paraphrase) matching and OCR. When semantic matches arrive they will be listed apart from the percentage. Measured accuracy is in [document 15](15-similarity-evaluation.md).
 
 ## Decisions
 

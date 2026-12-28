@@ -1949,6 +1949,8 @@ export interface components {
              * Format: uuid
              */
             manuscript_id: string;
+            /** Manuscript Title */
+            manuscript_title: string;
             /** Version Number */
             version_number: number;
             report_type: components["schemas"]["ReportType"];

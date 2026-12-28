@@ -42,6 +42,8 @@ REST and JSON under `/api/v1`. The running API serves interactive documentation 
 | Auth | `register`, `verify-email`, `resend-verification`, `login`, `login/mfa`, `refresh`, `logout`, `forgot-password`, `reset-password` |
 | Me | Profile, password, two-step verification, sessions, consents, notifications |
 | Manuscripts | Create, list, read, delete, add version, create download link; `GET /files/{token}` |
+| Similarity | `POST /analysis/similarity` → `202` with a job; `GET /analysis/{job_id}`; `POST …/cancel`; `POST …/retry`; `GET …/similarity` with exclusions as query parameters; `GET /analysis/similarity/library`; `GET /manuscripts/{id}/analyses`; `GET /manuscripts/{id}/versions/{id}/text` |
+| Reports | `POST /reports`, `GET /reports`, `GET /reports/{id}`, `POST /reports/{id}/export`; public `GET /verify/{code}` |
 | Organisation | Members, invitations, roles that can be granted, departments, retention, audit log |
 | Dashboard | `GET /dashboard` |
 | Admin | Users, organisations, audit log, system checks |
@@ -53,14 +55,13 @@ These are **not** in the API yet. Endpoints are added with the engine behind the
 
 | Phase | Endpoints |
 |---|---|
-| 2 to 4 | `POST /analysis/{similarity,ai-detection,citations,integrity,writing-quality}` → `202` with a job; `GET /analysis/{job_id}`; `POST /analysis/{job_id}/cancel`; `POST /analysis/{job_id}/retry` |
-| 2 | `GET /reports`, `GET /reports/{id}`, `POST /reports/{id}/export`; public `GET /verify/{code}` |
+| 3 to 4 | `POST /analysis/{ai-detection,citations,integrity,writing-quality}`, sharing the job endpoints above |
 | 5 | `POST /manuscripts/{id}/assignments`; `POST /reviews`, `GET` and `PATCH /reviews/{id}`, `POST /reviews/{id}/submit` |
 | 6 | `GET /plans`, `POST /subscriptions`, `GET /credits`, `POST /payments/webhook` |
 
-**Starting an analysis** takes a version ID, options and an `Idempotency-Key` header, so a repeated click neither runs nor charges twice.
+**Starting an analysis** takes a version ID, options and an `Idempotency-Key` header, so a repeated click runs once.
 
-**Job progress** is read by polling every few seconds. Server-sent events can replace it if polling proves too heavy.
+**Job progress** is read by polling. Server-sent events can replace it if polling proves too heavy.
 
 **Payment webhooks** verify the provider's signature on the raw body, record the event ID once, and then update the ledger in the same transaction.
 

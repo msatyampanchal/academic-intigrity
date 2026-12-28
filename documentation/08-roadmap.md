@@ -5,7 +5,7 @@ Each phase ends when its exit criteria are met, not on a date. No dates are give
 | Phase | Delivers | Exit criteria |
 |---|---|---|
 | **1 Foundation** ✅ | Accounts, roles, database, dashboard, uploads, private storage | Isolation, auth and upload tests pass; the full stack starts in Docker |
-| **2 Similarity** | Extraction, source ingestion, exact and near-exact matching, then semantic; comparison view; first report | Extraction accuracy measured per format; matching meets its targets on a labelled set; no overlap counted twice |
+| **2 Similarity** (partly done) | Extraction, source ingestion, exact and near-exact matching, then semantic; comparison view; first report | Extraction accuracy measured per format; matching meets its targets on a labelled set; no overlap counted twice |
 | **3 AI indicators** | Evaluation dataset and harness, then a model or vendor | [Release gate](13-detection-evaluation.md) passed on held-out data, or the feature stays off |
 | **4 Academic intelligence** | Citations, reference validation, integrity observations, writing quality | Every observation links to a location; false-alarm rate measured per check |
 | **5 Peer review** | Assignments, workspace, annotations, version comparison, editorial decisions | A reviewer cannot see anything unassigned; no AI text is submitted without the reviewer's action |
@@ -15,15 +15,18 @@ Each phase ends when its exit criteria are met, not on a date. No dates are give
 
 The [recommended release order](02-feature-prioritisation.md#a-recommended-change-to-the-briefs-order) brings citations and basic billing forward and lets AI indicators wait for their gate.
 
-## Phase 2 in order
+## Phase 2 progress
 
-1. Choose extraction tools by testing PDF options on openly licensed papers. PyMuPDF needs a commercial licence for this product ([details](12-external-services-and-licences.md)).
-2. Extraction worker with job status, retry and cancel. Parsing runs in a separate container with no network access.
-3. Document view with highlighted positions, before any engine, so engines have something accurate to point at.
-4. Source ingestion for open-access text, recording licence and retrieval date.
-5. Fingerprint matching and unique-coverage scoring, with a labelled test set.
-6. Exclusions, side-by-side view, report.
-7. Embedding benchmark, then semantic matching and the pgvector column.
+| Step | State |
+|---|---|
+| Text extraction from six formats, measured on PDFs | Done. Other formats have tests but no accuracy measurement |
+| Jobs with status, cancel, retry and recovery after a crash | Done |
+| Source library from PubMed Central | Done. An operator chooses how much to import |
+| Exact and near-exact matching, unique-coverage score | Done and [measured](15-similarity-evaluation.md) |
+| Exclusions, side-by-side view, PDF report, verification | Done |
+| Targets agreed with an academic adviser, and a set labelled by people | **Open** |
+| Semantic matching for paraphrase | **Open.** Needs an embedding model chosen by benchmark |
+| OCR for scans | **Open.** Scans are refused with an explanation |
 
 ## Start now, because they take longest
 

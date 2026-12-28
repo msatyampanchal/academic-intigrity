@@ -34,10 +34,12 @@ An 8,000-word, 25-page manuscript:
 | Matching and embeddings | 300 CPU-seconds | 0.0024 |
 | Report | 20 CPU-seconds | 0.0002 |
 | Storage for a year | 10 MB | 0.0030 |
-| Source and citation lookups | Crossref is free. OpenAlex gives about $1 of free use a day and is prepaid after that | Measure in Phase 2 |
+| Source and citation lookups | Crossref is free. OpenAlex gives about $1 of free use a day and is prepaid after that | Not used yet: the library is held locally |
 | **AI detection by a vendor** | Sapling, $5 per million characters | **0.26** |
 | | Pangram, $0.05 per 1,000 words | **0.40** |
 | | Pangram, if a reported tenfold increase applies | **4.00** |
+
+Measured in Phase 2 on one development machine, for six real papers of 3,300 to 15,600 words against 1,939 sources: extraction about 0.6 seconds, comparison 1.6 to 3.3 seconds, report up to 1.1 seconds. That is far below the assumptions above, which stay in place because a larger library, OCR and embeddings will add to them.
 
 Two conclusions:
 

@@ -19,7 +19,7 @@
 /pricing                       6
 /about  /contact  /faq         before launch
 /resources  /blog              8
-/verify/{code}                 2  report verification
+/verify/{code}                 ✅ report verification
 ```
 
 A feature page is published when the feature exists.
@@ -40,14 +40,13 @@ Institutional sign-in                                7
 /manuscripts          ✅ list, search
   /new                ✅ file or pasted text
   /{id}               ✅ versions, download, delete
-      Document        2  text with highlighted findings
-      Similarity      2  sources, exclusions, side by side
+      /similarity     ✅ highlighted text, sources, exclusions, side by side
       Citations       4
       AI indicators   3
       Integrity       4
       Writing         4
       Compare         5
-/reports              2
+/reports              ✅
 /reviews              5  assigned to me; workspace
 /submissions          5  editor's view, assignments, decisions
 /organisation         ✅ members, invitations, departments, retention, audit log
@@ -61,7 +60,7 @@ Institutional sign-in                                7
 ```
 /admin/users  /organisations  /audit-log  /system    ✅
 /admin/plans  /payments  /support                    6
-/admin/providers  /queue                             2
+/admin/providers  /queue                             later
 /admin/analytics                                     7
 ```
 

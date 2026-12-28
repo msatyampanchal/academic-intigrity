@@ -23,12 +23,27 @@ export default function HowItWorks() {
         they have accepted, editors see their journal’s submissions, and institutional administrators see usage totals but
         no manuscript titles or files.
       </p>
-      <h2>4. Analyse it (in development)</h2>
+      <h2>4. Check its wording against published sources</h2>
       <p>
-        Similarity, AI-writing indicators, citations, integrity and writing quality will run as separate analyses. They
-        will be reported separately, too: there will be no combined “misconduct score”, because these measures answer
-        different questions. A result will always name the method, its version, what was searched and what it cannot tell
-        you.
+        A similarity check finds wording that is identical or lightly edited in the source library, and shows each passage
+        beside its source. The library holds openly licensed articles from PubMed Central. Websites, subscription journals
+        and student papers are not searched, and paraphrased or translated text usually is not found, so a low figure does
+        not show that a text is original.
+      </p>
+      <p>
+        The percentage is the number of distinct words found in a source, divided by the words compared. You can leave out
+        references, quotations, cited passages, common phrases or chosen sources, and the figure is worked out again. No
+        percentage is given when the text is too short or there is nothing to compare with.
+      </p>
+      <h2>5. Issue a report</h2>
+      <p>
+        A PDF report records the figure, what was left out, the passages beside their sources and the limits of the check.
+        It carries a code that anyone can use to confirm it is genuine, without seeing the manuscript, author or result.
+      </p>
+      <h2>What comes next</h2>
+      <p>
+        AI-writing indicators, citations, integrity and writing quality will run as separate analyses and be reported
+        separately. There will be no combined “misconduct score”, because these measures answer different questions.
       </p>
       <h2>What the platform will not do</h2>
       <ul>

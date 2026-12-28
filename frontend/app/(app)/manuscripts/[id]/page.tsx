@@ -2,6 +2,7 @@
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Download, Trash2 } from "lucide-react";
+import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
 import { UploadForm } from "@/components/app/upload-form";
@@ -13,6 +14,7 @@ import { Alert, Badge, Card, CardHeader, PageHeader } from "@/components/ui/surf
 import { useFormAction } from "@/hooks/use-form-action";
 import { useSession } from "@/hooks/use-session";
 import { api } from "@/services/api";
+import { jobErrors } from "@/services/similarity";
 import { formatBytes, formatDate, formatDateTime, formatNumber, plural } from "@/services/utils";
 import type { DownloadLink, ManuscriptDetail, Version } from "@/types/api";
 
@@ -41,14 +43,19 @@ function Detail({ m }: { m: ManuscriptDetail }) {
           .filter(Boolean)
           .join(", ")}
         action={
-          m.can_edit && (
+          <>
+          {m.can_edit && (
             <>
               <Button variant="secondary" onClick={() => setDeleting(true)}>
                 <Trash2 aria-hidden /> Delete
               </Button>
-              <Button onClick={() => setAdding(true)}>Add version</Button>
+              <Button variant="secondary" onClick={() => setAdding(true)}>Add version</Button>
             </>
-          )
+          )}
+          <Button asChild>
+            <Link href={`/manuscripts/${m.id}/similarity`}>Similarity</Link>
+          </Button>
+          </>
         }
       />
       {m.expires_at && (
@@ -120,6 +127,9 @@ function VersionRow({ manuscriptId, v, latest }: { manuscriptId: string; v: Vers
           <p className="text-sm text-ink-2">
             {facts.join(", ")}. Uploaded {formatDateTime(v.created_at)}
           </p>
+          {v.extraction_status === "failed" && (
+            <p className="mt-2 max-w-prose text-sm text-amber">{jobErrors[v.extraction_error ?? ""] ?? jobErrors.unreadable}</p>
+          )}
           {v.note && <p className="mt-2 max-w-prose border-l-2 border-l-teal pl-3 break-words">{v.note}</p>}
           <details className="mt-2 text-[0.8125rem] text-ink-2">
             <summary className="w-fit cursor-pointer">Document identifier</summary>

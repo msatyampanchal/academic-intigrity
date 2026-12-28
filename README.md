@@ -6,7 +6,9 @@ A confidential workspace that helps researchers, reviewers and editors check man
 
 **Phase 1 (foundation) is complete:** accounts, roles, organisations, encrypted manuscript storage, versions, retention, consent, audit log, dashboard and administration.
 
-**No analysis engine exists yet.** The product shows no similarity, AI or citation results, and says so instead of showing sample figures. See the [roadmap](documentation/08-roadmap.md).
+**Phase 2 (similarity) is partly done:** text extraction, a library of openly licensed articles, exact and lightly edited matching, exclusions, a side-by-side view, and PDF reports that can be verified. Paraphrase detection and scanned documents are not done. See the [measured accuracy](documentation/15-similarity-evaluation.md) and the [roadmap](documentation/08-roadmap.md).
+
+There are no AI-writing or citation results yet, and the product says so instead of showing sample figures.
 
 ## Run it
 
@@ -20,7 +22,7 @@ Needs Docker with Compose.
 docker compose up --build
 ```
 
-Open http://localhost:3000. Emails, including the one that confirms your account, appear at http://localhost:8025. To create an administrator, see [deployment](documentation/14-deployment-and-maintenance.md).
+Open http://localhost:3000. Emails, including the one that confirms your account, appear at http://localhost:8025. To create an administrator and fill the source library, see [deployment](documentation/14-deployment-and-maintenance.md).
 
 ## Develop without containers
 

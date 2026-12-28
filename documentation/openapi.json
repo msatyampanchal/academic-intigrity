@@ -9631,6 +9631,10 @@
             "format": "uuid",
             "title": "Manuscript Id"
           },
+          "manuscript_title": {
+            "type": "string",
+            "title": "Manuscript Title"
+          },
           "version_number": {
             "type": "integer",
             "title": "Version Number"
@@ -9660,6 +9664,7 @@
         "required": [
           "id",
           "manuscript_id",
+          "manuscript_title",
           "version_number",
           "report_type",
           "verification_code",

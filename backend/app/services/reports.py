@@ -112,13 +112,14 @@ def create(db: Session, ws: Workspace, body: ReportIn) -> ReportOut:
         db.rollback()
         storage.delete(report.storage_key)
         raise
-    return _out(report, version)
+    return _out(report, version, manuscript.title)
 
 
-def _out(report: Report, version: ManuscriptVersion) -> ReportOut:
+def _out(report: Report, version: ManuscriptVersion, title: str) -> ReportOut:
     return ReportOut(
         id=report.id,
         manuscript_id=version.manuscript_id,
+        manuscript_title=title,
         version_number=version.version_number,
         report_type=report.report_type,
         verification_code=report.verification_code,
@@ -135,26 +136,26 @@ def search(
     if manuscript_id:
         where.append(Manuscript.id == manuscript_id)
     joined = (
-        select(Report, ManuscriptVersion)
+        select(Report, ManuscriptVersion, Manuscript.title)
         .join(ManuscriptVersion, ManuscriptVersion.id == Report.version_id)
         .join(Manuscript, Manuscript.id == ManuscriptVersion.manuscript_id)
         .where(*where)
     )
     total = db.scalar(select(func.count()).select_from(joined.subquery())) or 0
     rows = db.execute(joined.order_by(Report.created_at.desc(), Report.id).limit(page.limit).offset(page.offset))
-    return [_out(r, v) for r, v in rows], total
+    return [_out(r, v, t) for r, v, t in rows], total
 
 
 def get(db: Session, ws: Workspace, report_id: uuid.UUID) -> ReportOut:
     row = db.execute(
-        select(Report, ManuscriptVersion)
+        select(Report, ManuscriptVersion, Manuscript.title)
         .join(ManuscriptVersion, ManuscriptVersion.id == Report.version_id)
         .join(Manuscript, Manuscript.id == ManuscriptVersion.manuscript_id)
         .where(Report.id == report_id, _readable(ws))
     ).first()
     if row is None:
         raise not_found("Report")
-    return _out(row[0], row[1])
+    return _out(*row)
 
 
 def export_link(db: Session, ws: Workspace, report_id: uuid.UUID) -> tuple[str, datetime]:

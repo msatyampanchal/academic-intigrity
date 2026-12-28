@@ -48,11 +48,11 @@ Status: **Built** (Phase 1, tested) or the phase that delivers it. The original 
 | A4 | Institutional single sign-on | Phase 7 |
 | D1 | Upload PDF, DOCX, ODT, RTF, TXT, LaTeX or pasted text. Files are checked by content, not by name | Built |
 | D2 | Versions, duplicate warning, download by short-lived link, deletion that destroys the file | Built |
-| D3 | Text extraction with page and paragraph positions, sections, language, OCR | Phase 2 |
-| S1 | Exact, near-exact, paraphrase and semantic matching with a source shown for every match | Phase 2 |
-| S2 | Exclusions (bibliography, quotes, cited text, small matches and others) with a recalculated score | Phase 2 |
-| S3 | Side-by-side comparison with highlights; every report lists what was and was not searched | Phase 2 |
-| S4 | Comparison with the user's own authorised documents | Phase 2 |
+| D3 | Text extraction with page and paragraph positions, sections, language, OCR | **Built**, except OCR |
+| S1 | Exact, near-exact, paraphrase and semantic matching with a source shown for every match | Exact and near-exact **built**; the rest open |
+| S2 | Exclusions (bibliography, quotes, cited text, small matches and others) with a recalculated score | **Built** |
+| S3 | Side-by-side comparison with highlights; every report lists what was and was not searched | **Built** |
+| S4 | Comparison with the user's own authorised documents | **Built** |
 | I1 | AI-writing indicators by document, paragraph and sentence, with model version and limitations | Phase 3, behind the release gate |
 | C1 | Extract references, verify DOI and metadata, flag missing, duplicate, uncited and retracted | Phase 4 |
 | C2 | Claim support shown separately from metadata, and only where the source can be read | Phase 4 |
@@ -61,7 +61,7 @@ Status: **Built** (Phase 1, tested) or the phase that delivers it. The original 
 | V1 | Compare versions: text, references, numbers, reviewer comments addressed | Phase 5 |
 | P1 | Assign reviewers, annotate, draft and submit structured reviews, record a decision | Phase 5 |
 | P2 | AI-drafted review text that the reviewer must approve, edit or reject | Phase 5 |
-| O1 | PDF reports with an ID and a verification page that reveals no manuscript content | First report in Phase 2, others with their module |
+| O1 | PDF reports with an ID and a verification page that reveals no manuscript content | First report **built**, others with their module |
 | B1 | Plans, credits, payments through Razorpay and Stripe, invoices | Phase 6 |
 | T1 | Institutional analytics, publisher integrations, API keys | Phase 7 |
 

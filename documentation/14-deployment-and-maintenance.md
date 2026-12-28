@@ -24,6 +24,14 @@ Create the first administrator (you are asked for a password):
 docker compose exec api python -m app.cli create-admin --email admin@example.org --name "Site Admin"
 ```
 
+Fill the source library. Until you do, similarity checks report that there is nothing to compare with. This looks at 700 archive entries and keeps those with a suitable licence:
+
+```bash
+docker compose exec api python -m app.cli ingest-pmc --start-after PMC10100 --limit 700
+```
+
+It is safe to repeat. Allow about 100 MB of database space per 1,000 articles.
+
 Administrators must turn on two-step verification under Settings → Security before the admin pages open.
 
 ## Production
@@ -35,6 +43,7 @@ Nothing has been deployed to a cloud yet. This is the setup the software is desi
 | Web app | Public behind an HTTPS load balancer. Build it with `BACKEND_URL` set to the API's private address: the value is fixed at build time |
 | API | Private. Only the web app may reach it |
 | Workers | At least two copies |
+| Analysis workers | Same image with `-Q analysis`; network access only to the database, Redis and storage |
 | Scheduler | Exactly one |
 | Database | Managed PostgreSQL 16, encrypted, point-in-time recovery on |
 | Redis | Private, persistent; `noeviction` so queued work is never dropped |

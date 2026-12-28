@@ -148,6 +148,7 @@ class ReportIn(In):
 class ReportOut(Out):
     id: uuid.UUID
     manuscript_id: uuid.UUID
+    manuscript_title: str
     version_number: int
     report_type: ReportType
     verification_code: str

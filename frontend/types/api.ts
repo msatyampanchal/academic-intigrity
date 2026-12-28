@@ -28,3 +28,12 @@ export type SystemStatus = S["SystemOut"];
 export type Message = S["Message"];
 
 export type Page<T> = { items: T[]; total: number; limit: number; offset: number };
+export type Job = S["JobOut"];
+export type Similarity = S["SimilarityOut"];
+export type SimilarityMatch = S["MatchOut"];
+export type SimilaritySource = S["SourceOut"];
+export type DocumentText = S["DocumentOut"];
+export type Library = S["LibraryOut"];
+export type Exclusions = Required<S["ExclusionsIn"]>;
+export type Report = S["ReportOut"];
+export type Verification = S["VerificationOut"];

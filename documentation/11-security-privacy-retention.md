@@ -25,12 +25,15 @@ Someone with server access and the master key can technically decrypt files. Lim
 | Finding out who has an account | Same response whether or not the email exists |
 | Shared or leaked download link | Expires after 120 seconds, always downloaded rather than displayed, every download logged |
 | Harmful files | Type checked from content; macros, encrypted files and decompression bombs refused; optional ClamAV scan. Files not scanned are labelled so |
+| A file that attacks the parser | Parsing runs in a separate process with no keys, no file writes, and memory and time limits |
+| A forged or altered report | Public code plus the file's hash. The page reveals no title, author or result |
 | Cross-site attacks | Content security policy, `SameSite=Strict` cookie, no third-party scripts |
 | Hiding actions | Append-only audit log with no titles or text |
 
 ## Known limits
 
 - The content security policy still allows inline scripts, because Next.js needs them. Replacing this with per-request nonces is planned before launch.
+- The parser process does not block network access itself. Restrict analysis workers with a network rule.
 - Row-level security in the database is planned before institutional customers.
 - The master key is an environment variable. Move it to a managed key service for production.
 - Manuscript **titles** and reviewer text are protected by database disk encryption, not by per-file keys.
@@ -50,7 +53,7 @@ Consent can be withdrawn at any time. No feature uses any of them today. For wor
 
 | Data | Kept |
 |---|---|
-| Manuscripts | Until deleted, or for the workspace's period (1 to 3,650 days, restarting with each new version) |
+| Manuscripts, with their text, results and reports | Until deleted, or for the workspace's period (1 to 3,650 days, restarting with each new version) |
 | Deleted manuscripts | Title, filename and hash erased at once. Files destroyed within moments, with an hourly retry if that fails |
 | Sessions and email links | 30 days after expiry |
 | Audit log | To be set by the operator |

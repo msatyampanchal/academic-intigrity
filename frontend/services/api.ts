@@ -28,10 +28,10 @@ export const setAccessToken = (token: string | null) => void (accessToken = toke
 export const setOrganisation = (id: string | null) => void (organisationId = id);
 export const setSignedOutHandler = (handler: () => void) => void (onSignedOut = handler);
 
-type Options = { method?: string; json?: unknown; form?: FormData; auth?: boolean };
+type Options = { method?: string; json?: unknown; form?: FormData; auth?: boolean; headers?: Record<string, string> };
 
-async function send(path: string, { method, json, form }: Options): Promise<Response> {
-  const headers: Record<string, string> = {};
+async function send(path: string, { method, json, form, headers: extra }: Options): Promise<Response> {
+  const headers: Record<string, string> = { ...extra };
   if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
   if (organisationId) headers["X-Organisation-Id"] = organisationId;
   if (json !== undefined) headers["Content-Type"] = "application/json";

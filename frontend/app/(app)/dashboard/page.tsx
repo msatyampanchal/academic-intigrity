@@ -48,7 +48,7 @@ export default function DashboardPage() {
               <Figure label="Manuscripts" value={formatNumber(d.manuscripts)} />
               <Figure label="Versions" value={formatNumber(d.versions)} />
               <Figure label="Storage used" value={formatBytes(d.storage_bytes)} />
-              <Figure label="Analysis credits" value={formatNumber(d.credits)} />
+              <Figure label="Reports" value={formatNumber(d.reports)} />
             </dl>
 
             <div className="grid items-start gap-6 lg:grid-cols-[1.6fr_1fr]">
@@ -56,7 +56,7 @@ export default function DashboardPage() {
               <Card>
                 <CardHeader
                   title="Analyses"
-                  description="No analysis engine has been released yet. Counts appear here once one is."
+                  description="Similarity checks are available. The others are still in development."
                 />
                 <dl className="divide-y px-5 text-sm">
                   {d.analyses.map((a) => (

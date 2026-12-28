@@ -1,4 +1,4 @@
-import { Building2, FileText, LayoutDashboard, type LucideIcon, ScrollText, Server, Settings, Users } from "lucide-react";
+import { Building2, FileCheck, FileText, LayoutDashboard, type LucideIcon, ScrollText, Server, Settings, Users } from "lucide-react";
 
 export type NavItem = { href: string; label: string; icon: LucideIcon; anyOf?: string[]; platform?: string };
 
@@ -8,6 +8,12 @@ export const mainNav: NavItem[] = [
     href: "/manuscripts",
     label: "Manuscripts",
     icon: FileText,
+    anyOf: ["manuscripts:read_own", "manuscripts:read_all", "manuscripts:read_assigned"],
+  },
+  {
+    href: "/reports",
+    label: "Reports",
+    icon: FileCheck,
     anyOf: ["manuscripts:read_own", "manuscripts:read_all", "manuscripts:read_assigned"],
   },
   { href: "/organisation", label: "Organisation", icon: Building2, anyOf: ["members:read"] },

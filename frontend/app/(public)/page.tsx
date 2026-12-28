@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/surface";
 
 const modules = [
-  ["Similarity analysis", "Matched passages beside their sources, with citation status and the sources that were searched.", "Next"],
+  ["Similarity analysis", "Matched passages beside their sources, with a note of any citation nearby and what was searched. Paraphrase detection comes later.", "Available"],
   ["AI-writing indicators", "Probabilistic signals with model version and error rates, or “inconclusive” when the evidence is thin.", "Planned"],
   ["Citation verification", "References checked against scholarly registries, including retractions.", "Planned"],
   ["Integrity and writing review", "Missing declarations, inconsistent numbers and unclear passages, each tied to a location.", "Planned"],
@@ -59,8 +59,8 @@ export default function Home() {
           <div>
             <h2 className="font-serif text-3xl font-semibold">What works today, and what is coming</h2>
             <p className="mt-4 text-ink-2">
-              Private manuscript storage, version history, organisations, roles, retention rules and audit logs are
-              available now. Analysis is released one engine at a time, each after it has been tested.
+              Similarity checks with PDF reports, private manuscript storage, version history, organisations, roles, retention rules and audit logs are
+              available now. Other analyses are released one engine at a time, each after it has been tested.
             </p>
           </div>
           <dl className="divide-y border-y">
@@ -69,7 +69,7 @@ export default function Home() {
                 <dt className="font-semibold">{name}</dt>
                 <dd className="text-ink-2">{body}</dd>
                 <dd>
-                  <Badge tone={state === "Next" ? "info" : "neutral"}>{state}</Badge>
+                  <Badge tone={state === "Available" ? "success" : "neutral"}>{state}</Badge>
                 </dd>
               </div>
             ))}
@@ -116,18 +116,18 @@ function Specimen() {
           </div>
           <div className="space-y-5 border-t bg-page p-5 text-[0.8125rem] leading-snug sm:border-t-0 sm:border-l">
             <div>
-              <p className="font-semibold text-amber">1. Near-exact match</p>
+              <p className="font-semibold text-amber">1. Lightly edited</p>
               <p className="mt-1 text-ink-2">No citation nearby. Is a source missing?</p>
             </div>
             <div>
-              <p className="font-semibold text-teal">2. Cited</p>
-              <p className="mt-1 text-ink-2">Reference found in the list.</p>
+              <p className="font-semibold text-teal">2. Citation nearby</p>
+              <p className="mt-1 text-ink-2">Citation in the same sentence.</p>
             </div>
           </div>
         </div>
       </div>
       <figcaption className="mt-3 text-[0.8125rem] text-ink-2">
-        Illustration of the planned similarity view, using invented text. It is not a real result.
+        Illustration of the similarity view, using invented text. It is not a real result.
       </figcaption>
     </figure>
   );

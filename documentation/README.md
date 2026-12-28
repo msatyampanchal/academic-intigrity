@@ -16,3 +16,4 @@
 | 12 | [External services and licences](12-external-services-and-licences.md) | What we may use, and on what terms |
 | 13 | [Detection evaluation](13-detection-evaluation.md) | The gate for AI detection |
 | 14 | [Deployment and maintenance](14-deployment-and-maintenance.md) | Running it |
+| 15 | [Similarity evaluation](15-similarity-evaluation.md) | How accurate extraction and matching are, and where they fail |
