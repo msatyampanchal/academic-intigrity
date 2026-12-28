@@ -5,7 +5,7 @@ Each phase ends when its exit criteria are met, not on a date. No dates are give
 | Phase | Delivers | Exit criteria |
 |---|---|---|
 | **1 Foundation** ✅ | Accounts, roles, database, dashboard, uploads, private storage | Isolation, auth and upload tests pass; the full stack starts in Docker |
-| **2 Similarity** (partly done) | Extraction, source ingestion, exact and near-exact matching, then semantic; comparison view; first report | Extraction accuracy measured per format; matching meets its targets on a labelled set; no overlap counted twice |
+| **2 Similarity** (built, targets open) | Extraction, source ingestion, exact and near-exact matching, then semantic; comparison view; first report | Extraction accuracy measured per format; matching meets its targets on a labelled set; no overlap counted twice |
 | **3 AI indicators** | Evaluation dataset and harness, then a model or vendor | [Release gate](13-detection-evaluation.md) passed on held-out data, or the feature stays off |
 | **4 Academic intelligence** | Citations, reference validation, integrity observations, writing quality | Every observation links to a location; false-alarm rate measured per check |
 | **5 Peer review** | Assignments, workspace, annotations, version comparison, editorial decisions | A reviewer cannot see anything unassigned; no AI text is submitted without the reviewer's action |
@@ -26,7 +26,7 @@ The [recommended release order](02-feature-prioritisation.md#a-recommended-chang
 | Exclusions, side-by-side view, PDF report, verification | Done |
 | Targets agreed with an academic adviser, and a set labelled by people | **Open** |
 | Possible paraphrases, listed apart from the percentage | Done and [measured](15-similarity-evaluation.md#finding-reworded-passages) on a small set |
-| OCR for scans | **Open.** Scans are refused with an explanation |
+| Text recognition for scans | Done for English and [measured](15-similarity-evaluation.md#reading-scans). Other languages are open |
 
 ## Start now, because they take longest
 

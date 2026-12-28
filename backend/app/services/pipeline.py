@@ -59,6 +59,20 @@ def _live_version(db: Session, version_id: uuid.UUID, *, lock: bool = False) -> 
 
 
 def ensure_extracted(db: Session, version_id: uuid.UUID) -> ExtractedDocument:
+    """Read a version's text once. A check started while a long scan is being read waits for that result."""
+    version = _live_version(db, version_id)
+    if version.extraction_status is ExtractionStatus.completed:
+        return read_document(version)
+    with get_engine().connect().execution_options(isolation_level="AUTOCOMMIT") as lock:
+        lock.execute(text("SELECT pg_advisory_lock(hashtextextended(:k, 1))"), {"k": str(version_id)})
+        try:
+            db.rollback()  # see what the other worker stored
+            return _extract(db, version_id)
+        finally:
+            lock.execute(text("SELECT pg_advisory_unlock(hashtextextended(:k, 1))"), {"k": str(version_id)})
+
+
+def _extract(db: Session, version_id: uuid.UUID) -> ExtractedDocument:
     version = _live_version(db, version_id)
     if version.extraction_status is ExtractionStatus.completed:
         return read_document(version)
@@ -323,7 +337,7 @@ def _match_row(
 
 def stalled(db: Session) -> tuple[list[uuid.UUID], list[uuid.UUID]]:
     """Text never extracted, and jobs that stopped moving, after longer than either can take."""
-    before = utcnow() - timedelta(minutes=20)
+    before = utcnow() - timedelta(minutes=45)
     versions = db.scalars(
         select(ManuscriptVersion.id)
         .join(Manuscript)

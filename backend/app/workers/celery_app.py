@@ -10,7 +10,7 @@ celery_app.conf.update(
     task_acks_late=True,  # a crashed worker's task is redelivered; tasks must be idempotent
     task_reject_on_worker_lost=True,
     worker_prefetch_multiplier=1,
-    task_time_limit=600,
+    task_time_limit=1860,
     task_publish_retry=False,
     broker_connection_retry_on_startup=True,
     broker_transport_options={"visibility_timeout": 3600, "socket_connect_timeout": 2},

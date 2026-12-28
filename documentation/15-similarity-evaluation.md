@@ -1,6 +1,6 @@
 # 15. Similarity evaluation
 
-Engines `overlap` 1.0.0 and `paraphrase` 1.0.0, measured in December 2026 on openly licensed papers from PubMed Central. Raw results: [similarity](evaluations/similarity-1.0.0.json), [paraphrase](evaluations/paraphrase-1.0.0.json), [extraction](evaluations/extraction-1.0.0.json).
+Engines `overlap` 1.0.0 and `paraphrase` 1.0.0, measured in December 2026 on openly licensed papers from PubMed Central. Raw results: [similarity](evaluations/similarity-1.0.0.json), [paraphrase](evaluations/paraphrase-1.0.0.json), [extraction](evaluations/extraction-1.0.0.json), [scans](evaluations/ocr.json).
 
 ## Finding copied passages
 
@@ -41,7 +41,26 @@ On 12 papers, the database index gave the same findings as comparing with every 
 
 Compared with the publisher's own XML for 56 papers: no failures, half of the papers kept at least 98.5% of the words, and nine in ten kept at least 95.6%. The reference list was found in 54 of 56. Without it, references count as ordinary text and the result says so.
 
+## Reading scans
+
+The first pages of six papers were turned into pictures, spoiled in three ways, and read back with Tesseract 5.3.
+
+| Scan | Copied words still matched, median | Lowest | Five-word sequences read correctly, median |
+|---|---|---|---|
+| Clean, 300 dpi | 93% | 77% | 90% |
+| Office scanner, 200 dpi, slightly tilted and blurred | 94% | 85% | 88% |
+| Poor, 120 dpi, tilted, noisy | 75% | 67% | 44% |
+
+"Still matched" compares the scan with its own original, as if everything had been copied. Without scanning it is 100%.
+
+- **A figure from a scan is likely to be too low.** The result says so, and marks poor scans. Five of the six poor scans were marked, and none of the others.
+- The worst clean result was a two-column page where some lines were read straight across both columns.
+- Six real journal issues from the 1860s were read with 93 to 95% confidence, except one page at 75%. No correct text exists to compare them with.
+- 104 pages took 70 seconds with four processors.
+
 ## Limits of this evidence
+
+- Only six papers were used for scans, and the spoiling was simulated. Photographs of pages, handwriting and other languages were not measured.
 
 - Edits were random word changes. People edit differently.
 - The paraphrase test used 92 papers as the library. A larger library gives more chances for a false alarm, and also makes routine sentences easier to recognise. The net effect has not been measured.
@@ -69,5 +88,9 @@ uv run python scripts/evaluate_paraphrase.py --json ../documentation/evaluations
 ```
 
 Add `--parasci FOLDER` with a copy of ParaSCI for the single-sentence figures. It states no licence, so it is not included here.
+
+```bash
+uv run python scripts/evaluate_ocr.py --articles 6 --pages 3 --json ../documentation/evaluations/ocr.json
+```
 
 Run these after any change to an engine, and raise its version if results change.

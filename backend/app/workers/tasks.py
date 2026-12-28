@@ -39,7 +39,7 @@ def extract_text(version_id: str) -> None:
         pipeline.ensure_extracted(db, uuid.UUID(version_id))
 
 
-@celery_app.task(soft_time_limit=540)
+@celery_app.task(soft_time_limit=1800)
 def run_analysis(job_id: str) -> None:
     with new_session() as db:
         pipeline.run_analysis(db, uuid.UUID(job_id))

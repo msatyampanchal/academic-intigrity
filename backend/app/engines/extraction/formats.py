@@ -5,8 +5,10 @@ import re
 import zipfile
 
 import pypdfium2 as pdfium
+import pypdfium2.raw as pdfium_c
 from lxml import etree
 
+from app.engines.extraction import ocr
 from app.engines.structure import Block, paragraphs_from_lines, section_kind
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
@@ -27,15 +29,62 @@ def _xml(data: bytes) -> etree._Element:
 def read_pdf(data: bytes) -> Extracted:
     doc = pdfium.PdfDocument(data)
     pages: list[list[str]] = []
-    empty = 0
-    for page in doc:
+    scans: list[int] = []
+    foreign = 0  # scans whose text was added by other software
+    for number, page in enumerate(doc):
         text = page.get_textpage().get_text_bounded()
-        empty += len(text.strip()) < 20
         pages.append(re.split(r"\r\n|\n|\r", text))
-    if empty == len(pages):
+        size = len(text.strip())
+        picture, hidden = _scan(page)
+        # A scan can carry a little real text, such as a library's download notice.
+        if size < 20 or (size < 300 and picture):
+            scans.append(number)
+        elif picture and hidden:
+            foreign += 1
+    warnings = []
+    unread = len(scans)
+    if scans and ocr.program():
+        found = ocr.read(doc, scans[: ocr.MAX_PAGES])
+        for number, page in found.items():
+            if page.readable:
+                pages[number] = page.lines
+        confidence = [p.confidence for p in found.values() if p.readable]
+        recognised = len(confidence)
+        unread -= recognised + sum(p.blank for p in found.values())
+        if recognised:
+            warnings.append(f"text_recognition:{recognised}")
+            if sum(confidence) / recognised < ocr.POOR_CONFIDENCE:
+                warnings.append("poor_scan")
+        if len(scans) > ocr.MAX_PAGES:
+            warnings.append(f"scan_too_long:{len(scans) - ocr.MAX_PAGES}")
+    if not any(line.strip() for page in pages for line in page) or (unread and unread == len(pages)):
         raise NoText
-    warnings = [f"pages_without_text:{empty}"] if empty else []
+    if foreign:
+        warnings.append(f"scan_text_layer:{foreign}")
+    if unread:
+        warnings.append(f"pages_without_text:{unread}")
     return paragraphs_from_lines(pages), len(pages), warnings
+
+
+def _scan(page: pdfium.PdfPage) -> tuple[bool, bool]:
+    """Whether one picture covers most of the page, and whether most text is hidden: invisible or under it."""
+    width, height = page.get_size()
+    picture = False
+    hidden = visible = 0
+    for item in page.get_objects(filter=[pdfium_c.FPDF_PAGEOBJ_IMAGE, pdfium_c.FPDF_PAGEOBJ_TEXT], max_depth=2):
+        if item.type == pdfium_c.FPDF_PAGEOBJ_TEXT:
+            mode = pdfium_c.FPDFTextObj_GetTextRenderMode(item)
+            if mode == pdfium_c.FPDF_TEXTRENDERMODE_INVISIBLE:
+                hidden += 1
+            else:
+                visible += 1
+            continue
+        left, bottom, right, top = item.get_bounds()
+        shown = max(0, min(right, width) - max(left, 0)) * max(0, min(top, height) - max(bottom, 0))
+        if shown > 0.7 * width * height:
+            picture = True
+            hidden, visible = hidden + visible, 0  # objects are painted in this order
+    return picture, hidden > visible
 
 
 def read_docx(data: bytes) -> Extracted:

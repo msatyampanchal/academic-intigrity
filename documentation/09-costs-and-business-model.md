@@ -30,7 +30,7 @@ An 8,000-word, 25-page manuscript:
 | Step | Assumption | US$ |
 |---|---|---|
 | Extraction | 60 CPU-seconds | 0.0005 |
-| OCR, if scanned | 5 CPU-seconds per page | 0.0010 |
+| OCR, if scanned | 5 CPU-seconds per page (measured: about 3) | 0.0010 |
 | Matching and embeddings | 300 CPU-seconds | 0.0024 |
 | Report | 20 CPU-seconds | 0.0002 |
 | Storage for a year | 10 MB | 0.0030 |

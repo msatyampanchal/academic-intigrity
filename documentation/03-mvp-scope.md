@@ -7,7 +7,7 @@ The MVP is the smallest product a scholar would pay for and we could defend: **"
 | Area | Included | Phase |
 |---|---|---|
 | Foundation | Accounts, roles, organisations, encrypted uploads, versions, deletion, audit log, dashboard | 1, **built** |
-| Documents | Text, sections, references and positions from all six formats; no OCR | 2, **built** |
+| Documents | Text, sections, references and positions from all six formats, and scanned PDFs in English | 2, **built** |
 | Similarity | Exact and near-exact matching, and possible paraphrases listed apart, against open-access sources and the user's own authorised documents; exclusions; side-by-side view | 2, **built** |
 | Citations | Reference extraction, DOI and metadata checks, duplicates, retractions | 4, brought forward |
 | Report | One PDF: similarity, coverage, limitations, verification code. Citations join it with their engine | 2, **built** |

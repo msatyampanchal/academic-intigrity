@@ -50,6 +50,7 @@ Nothing has been deployed to a cloud yet. This is the setup the software is desi
 | API | Private. Only the web app may reach it |
 | Workers | At least two copies |
 | Analysis workers | Same image with `-Q analysis`; network access only to the database, Redis and storage |
+| Analysis capacity | A 100-page scan keeps four processors busy for about 70 seconds. Two long scans at once occupy both workers of one container, so add containers if people upload many scans |
 | Scheduler | Exactly one |
 | Database | Managed PostgreSQL 16, encrypted, point-in-time recovery on |
 | Redis | Private, persistent; `noeviction` so queued work is never dropped |

@@ -166,6 +166,7 @@ def render(
             "quotation, standard method descriptions, the author's own earlier work or coincidence. A person must "
             "read each match in context."
         ),
+        *[_p(item.text) for item in view.limitations if item.code in ("text_recognition", "poor_scan")],
         _p("What was compared", H2),
         _p(
             "; ".join(
@@ -265,7 +266,11 @@ def render(
             else []
         ),
         _p("Limitations", H2),
-        *[_p(f"• {item.text}") for item in view.limitations],
+        *[
+            _p(f"• {item.text}")
+            for item in view.limitations
+            if item.code not in ("text_recognition", "poor_scan")  # already in the summary
+        ],
         _p("Verification", H2),
         _p(
             f"Check that this report is genuine at {info.verify_url}. That page shows the issue date and the "

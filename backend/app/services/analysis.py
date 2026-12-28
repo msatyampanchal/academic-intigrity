@@ -14,6 +14,7 @@ from app.core.errors import AppError, forbidden, not_found
 from app.core.permissions import P
 from app.core.security import utcnow
 from app.engines.document import ExtractedDocument
+from app.engines.extraction import ocr
 from app.engines.similarity import score
 from app.engines.similarity.score import Exclusions, Scorable
 from app.engines.similarity.text import tokenize
@@ -49,7 +50,12 @@ LIMITATIONS = {
     "no_reference_list": "No reference list was recognised, so references are counted as ordinary text.",
     "language": "The text is not recognised as English. Most of the library is in English.",
     "candidates_cut": f"More than {sources.MAX_CANDIDATES} sources shared wording. Only the closest were compared.",
-    "pages_without_text": "Some pages have no readable text, for example scanned images. They were not checked.",
+    "text_recognition": "At least one page is a scan, read by text recognition set up for English. It makes mistakes, "
+    "above all in columns, formulas, tables and names, so shared wording can be missed and the figure can be too low.",
+    "poor_scan": "The scan is of poor quality and many words were probably misread. Do not rely on the figure.",
+    "scan_text_layer": "Some pages are scans whose text was added by other software. Its accuracy is not known.",
+    "scan_too_long": f"Only the first {ocr.MAX_PAGES} scanned pages were read. The rest were not checked.",
+    "pages_without_text": "Some pages have no readable text. They were not checked.",
     "tracked_changes": "The document contains tracked changes. Deleted text was ignored.",
     "included_files_missing": "The LaTeX source includes other files that were not uploaded and were not checked.",
     "own_manuscripts_cut": f"Only your {pipeline.MAX_OWN_MANUSCRIPTS} most recent manuscripts were compared.",

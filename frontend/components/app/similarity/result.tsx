@@ -66,6 +66,8 @@ function Summary({ r, ex, setEx }: Edit) {
     );
   }
   const included = r.matches.filter((m) => m.included).length;
+  const scan = r.limitations.find((l) => l.code === "text_recognition");
+  const poor = r.limitations.find((l) => l.code === "poor_scan");
   const changed = r.percent_before_exclusions !== r.percent;
   return (
     <Card className="grid lg:grid-cols-[1.1fr_1fr]">
@@ -84,6 +86,13 @@ function Summary({ r, ex, setEx }: Edit) {
             {plural(r.paraphrases.filter((p) => p.included).length, "more passage")} may restate a source in other words. Not counted
             in the figure.
           </p>
+        )}
+        {scan && (
+          <div className="mt-3">
+            <Alert tone="warning" title={poor ? "This scan was hard to read" : "Read from a scan"}>
+              {(poor ?? scan).text}
+            </Alert>
+          </div>
         )}
         <p className="mt-3 max-w-prose text-ink-2">
           This is not a finding of plagiarism. Shared wording can be quotation, standard phrasing, the author’s earlier work or

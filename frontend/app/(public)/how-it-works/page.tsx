@@ -37,7 +37,8 @@ export default function HowItWorks() {
       <p>
         The percentage is the number of distinct words found in a source, divided by the words compared. You can leave out
         references, quotations, cited passages, common phrases or chosen sources, and the figure is worked out again. No
-        percentage is given when the text is too short or there is nothing to compare with.
+        percentage is given when the text is too short or there is nothing to compare with. Scanned pages in English are read by
+        text recognition, which makes mistakes, so their figure can be too low.
       </p>
       <h2>5. Issue a report</h2>
       <p>

@@ -38,6 +38,7 @@ Before using a vendor, get in writing: no training on our text, deletion after p
 | Model weights | The licence of the weights and of the training data both apply. Many research models forbid commercial use |
 | all-MiniLM-L6-v2, **in use** for paraphrase detection | [Apache 2.0](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2). Runs on our servers, using a copy [published by the Chroma project](https://github.com/chroma-core/chroma) and pinned by checksum. It was trained on many public datasets, and we have not reviewed their individual terms: include this in the legal review before launch |
 | ONNX Runtime, **in use** to run that model | MIT. **Its official packages report usage to Microsoft by default** ([privacy note](https://github.com/microsoft/onnxruntime/blob/main/docs/Privacy.md)). We switch this off in code and in the image, and a test checks it. Check again when upgrading |
-| GROBID, Apache Tika, Tesseract, spaCy | Understood to be permissively licensed; confirm the exact version and model when adopting |
+| Tesseract, **in use** for scanned pages | [Apache 2.0](https://github.com/tesseract-ocr/tesseract/blob/main/LICENSE). Runs on our servers |
+| GROBID, Apache Tika, spaCy | Understood to be permissively licensed; confirm the exact version and model when adopting |
 
 Run a licence scan in CI before launch.

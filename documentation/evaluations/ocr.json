@@ -1,0 +1,288 @@
+{
+ "pages_each": 3,
+ "simulated": {
+  "clean": {
+   "documents": 6,
+   "refused": 0,
+   "recall_median": 0.902,
+   "recall_lowest": 0.616,
+   "still_matched_median": 0.927,
+   "still_matched_lowest": 0.765,
+   "marked_as_poor": 0,
+   "precision_median": 0.8645
+  },
+  "office": {
+   "documents": 6,
+   "refused": 0,
+   "recall_median": 0.884,
+   "recall_lowest": 0.74,
+   "still_matched_median": 0.9415,
+   "still_matched_lowest": 0.854,
+   "marked_as_poor": 0,
+   "precision_median": 0.861
+  },
+  "poor": {
+   "documents": 6,
+   "refused": 0,
+   "recall_median": 0.4405,
+   "recall_lowest": 0.286,
+   "still_matched_median": 0.7455,
+   "still_matched_lowest": 0.67,
+   "marked_as_poor": 5,
+   "precision_median": 0.501
+  }
+ },
+ "documents": [
+  {
+   "id": "PMC10100000.1",
+   "quality": "clean",
+   "recall": 0.616,
+   "precision": 0.579,
+   "still_matched": 0.765,
+   "warnings": [
+    "text_recognition:3"
+   ]
+  },
+  {
+   "id": "PMC10100000.1",
+   "quality": "office",
+   "recall": 0.74,
+   "precision": 0.714,
+   "still_matched": 0.854,
+   "warnings": [
+    "text_recognition:3"
+   ]
+  },
+  {
+   "id": "PMC10100000.1",
+   "quality": "poor",
+   "recall": 0.475,
+   "precision": 0.515,
+   "still_matched": 0.729,
+   "warnings": [
+    "text_recognition:3",
+    "poor_scan"
+   ]
+  },
+  {
+   "id": "PMC11200000.1",
+   "quality": "clean",
+   "recall": 0.898,
+   "precision": 0.808,
+   "still_matched": 0.889,
+   "warnings": [
+    "text_recognition:3"
+   ]
+  },
+  {
+   "id": "PMC11200000.1",
+   "quality": "office",
+   "recall": 0.868,
+   "precision": 0.829,
+   "still_matched": 0.929,
+   "warnings": [
+    "text_recognition:3"
+   ]
+  },
+  {
+   "id": "PMC11200000.1",
+   "quality": "poor",
+   "recall": 0.406,
+   "precision": 0.487,
+   "still_matched": 0.762,
+   "warnings": [
+    "text_recognition:3",
+    "poor_scan"
+   ]
+  },
+  {
+   "id": "PMC12000001.1",
+   "quality": "clean",
+   "recall": 0.906,
+   "precision": 0.899,
+   "still_matched": 0.958,
+   "warnings": [
+    "text_recognition:3"
+   ]
+  },
+  {
+   "id": "PMC12000001.1",
+   "quality": "office",
+   "recall": 0.903,
+   "precision": 0.893,
+   "still_matched": 0.954,
+   "warnings": [
+    "text_recognition:3"
+   ]
+  },
+  {
+   "id": "PMC12000001.1",
+   "quality": "poor",
+   "recall": 0.329,
+   "precision": 0.384,
+   "still_matched": 0.691,
+   "warnings": [
+    "text_recognition:3",
+    "poor_scan"
+   ]
+  },
+  {
+   "id": "PMC6500000.1",
+   "quality": "clean",
+   "recall": 0.912,
+   "precision": 0.916,
+   "still_matched": 0.966,
+   "warnings": [
+    "text_recognition:3"
+   ]
+  },
+  {
+   "id": "PMC6500000.1",
+   "quality": "office",
+   "recall": 0.9,
+   "precision": 0.902,
+   "still_matched": 0.959,
+   "warnings": [
+    "text_recognition:3"
+   ]
+  },
+  {
+   "id": "PMC6500000.1",
+   "quality": "poor",
+   "recall": 0.541,
+   "precision": 0.628,
+   "still_matched": 0.814,
+   "warnings": [
+    "text_recognition:3",
+    "poor_scan"
+   ]
+  },
+  {
+   "id": "PMC7800000.1",
+   "quality": "clean",
+   "recall": 0.825,
+   "precision": 0.83,
+   "still_matched": 0.896,
+   "warnings": [
+    "text_recognition:2"
+   ]
+  },
+  {
+   "id": "PMC7800000.1",
+   "quality": "office",
+   "recall": 0.805,
+   "precision": 0.813,
+   "still_matched": 0.898,
+   "warnings": [
+    "text_recognition:2"
+   ]
+  },
+  {
+   "id": "PMC7800000.1",
+   "quality": "poor",
+   "recall": 0.286,
+   "precision": 0.465,
+   "still_matched": 0.67,
+   "warnings": [
+    "text_recognition:2",
+    "poor_scan"
+   ]
+  },
+  {
+   "id": "PMC8900009.1",
+   "quality": "clean",
+   "recall": 0.926,
+   "precision": 0.928,
+   "still_matched": 0.975,
+   "warnings": [
+    "text_recognition:3"
+   ]
+  },
+  {
+   "id": "PMC8900009.1",
+   "quality": "office",
+   "recall": 0.931,
+   "precision": 0.925,
+   "still_matched": 0.971,
+   "warnings": [
+    "text_recognition:3"
+   ]
+  },
+  {
+   "id": "PMC8900009.1",
+   "quality": "poor",
+   "recall": 0.582,
+   "precision": 0.695,
+   "still_matched": 0.89,
+   "warnings": [
+    "text_recognition:3"
+   ]
+  }
+ ],
+ "scans_from_the_1860s": [
+  {
+   "id": "PMC10000000.1",
+   "citation": "Chic Med Exam. 1867 Jan;8(1):54\u201364.",
+   "pages": 3,
+   "read": 3,
+   "confidence": [
+    94,
+    95,
+    94
+   ]
+  },
+  {
+   "id": "PMC10000002.1",
+   "citation": "Chic Med Exam. 1867 Jan;8(1).",
+   "pages": 1,
+   "read": 1,
+   "confidence": [
+    75
+   ]
+  },
+  {
+   "id": "PMC10000003.1",
+   "citation": "Chic Med Exam. 1867 Jan;8(1):1\u20134.",
+   "pages": 3,
+   "read": 3,
+   "confidence": [
+    93,
+    95,
+    95
+   ]
+  },
+  {
+   "id": "PMC10000005.1",
+   "citation": "Chic Med Exam. 1867 Jan;8(1):18\u201321.",
+   "pages": 3,
+   "read": 3,
+   "confidence": [
+    95,
+    94,
+    94
+   ]
+  },
+  {
+   "id": "PMC10000006.1",
+   "citation": "Chic Med Exam. 1867 Jan;8(1):33\u20135.",
+   "pages": 3,
+   "read": 3,
+   "confidence": [
+    94,
+    95,
+    95
+   ]
+  },
+  {
+   "id": "PMC10000007.1",
+   "citation": "Chic Med Exam. 1867 Jan;8(1):5\u201318.",
+   "pages": 3,
+   "read": 3,
+   "confidence": [
+    94,
+    95,
+    93
+   ]
+  }
+ ]
+}

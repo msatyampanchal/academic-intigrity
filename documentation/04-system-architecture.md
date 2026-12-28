@@ -130,7 +130,17 @@ A small language model turns each sentence into a vector; sentences with similar
 - Library vectors are stored. A manuscript's vectors stay in memory and are discarded, because a vector can reveal part of its text.
 - Without the model, or before the library is indexed, the check still runs and says that reworded passages were not looked for.
 
-**Not built:** OCR. Measured accuracy is in [document 15](15-similarity-evaluation.md).
+### Scanned pages
+
+Pages without usable text are drawn at 300 dpi and read by Tesseract, inside the same restricted process as every other parser. Pictures pass through memory only, never to disk.
+
+- A page counts as a scan if it has almost no text, or if one picture covers it and it has under 300 characters. Other pages keep their own text.
+- A page read with less than 60% confidence is reported as not read. If no page can be read, the check stops without a figure.
+- The result says when text came from a scan, when the scan was poor, and when a scan already carried text from other software.
+- The first 200 scanned pages are read. The rest are reported as not checked.
+- If a check starts while a file is still being read, it waits for that result instead of reading the file twice.
+
+Measured accuracy is in [document 15](15-similarity-evaluation.md).
 
 ## Decisions
 

@@ -39,7 +39,7 @@ export const jobSteps: Record<string, string> = {
 };
 
 export const jobErrors: Record<string, string> = {
-  no_text: "This file has no readable text. It may be a scan. Upload a version with selectable text; scans cannot be read yet.",
+  no_text: "No text could be read from this file. If it is a scan, it may be too faint, handwritten or in another script. Try a clearer scan, or paste the text.",
   unreadable: "Text could not be read from this file. It may be damaged. Try saving it again, or paste the text.",
   timed_out: "This took too long and was stopped. Try again, or upload the text in a simpler format.",
   worker_lost: "The service stopped before this finished. Try again.",

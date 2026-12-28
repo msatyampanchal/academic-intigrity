@@ -11,7 +11,7 @@ from pathlib import Path
 
 from app.engines.document import ExtractedDocument
 
-TIMEOUT = 180
+TIMEOUT = 1200  # a long scan; parsing itself is limited to 170 seconds of processor time
 BACKEND = Path(__file__).resolve().parents[3]
 
 
