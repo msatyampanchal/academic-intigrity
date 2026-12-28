@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Brand palette from the design brief. Text-sized teal and amber use darker steps to reach 4.5:1. */
+:root {
+  --navy: #102a43;
+  --page: #f8fafc;
+  --surface: #ffffff;
+  --sunken: #eef2f7;
+  --ink: #102a43;
+  --ink-2: #475569;
+  --line: #d8e0ea;
+  --control: #7f8ea3;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --link: #1d4ed8;
+  --teal: #0f766e;
+  --teal-wash: #e3f4f2;
+  --blue-wash: #e8effd;
+  --amber: #92500a;
+  --amber-wash: #fdf1e0;
+  --red: #b91c1c;
+  --red-wash: #fdeaea;
+  --danger: #dc2626;
+  --chart: #2563eb;
+  color-scheme: light;
+}
+
+.dark {
+  --navy: #0a1826;
+  --page: #0e1e2e;
+  --surface: #13263a;
+  --sunken: #1b3249;
+  --ink: #eaf0f6;
+  --ink-2: #a9bacb;
+  --line: #29435c;
+  --control: #6d859c;
+  --primary: #2563eb;
+  --primary-hover: #3b74ee;
+  --link: #8db4fa;
+  --teal: #5fd0c5;
+  --teal-wash: #12403f;
+  --blue-wash: #1a3966;
+  --amber: #f3b765;
+  --amber-wash: #45321a;
+  --red: #f79a9a;
+  --red-wash: #4a2229;
+  --danger: #dc2626;
+  --chart: #5b8def;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-navy: var(--navy);
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-link: var(--link);
+  --color-teal: var(--teal);
+  --color-teal-wash: var(--teal-wash);
+  --color-blue-wash: var(--blue-wash);
+  --color-amber: var(--amber);
+  --color-amber-wash: var(--amber-wash);
+  --color-red: var(--red);
+  --color-red-wash: var(--red-wash);
+  --color-danger: var(--danger);
+  --font-sans: "Inter Variable", system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+    letter-spacing: -0.011em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
+  }
+  button:not(:disabled), [role="menuitem"], [role="tab"] {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
