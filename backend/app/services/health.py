@@ -17,7 +17,8 @@ def database() -> str:
 
 def redis() -> str:
     get_redis().ping()
-    return f"{get_redis().llen('celery')} tasks waiting"
+    waiting = {name: get_redis().llen(name) for name in ("celery", "analysis")}
+    return f"{waiting['celery']} tasks and {waiting['analysis']} analyses waiting"
 
 
 def storage() -> str:

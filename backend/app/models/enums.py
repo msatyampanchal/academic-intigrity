@@ -40,6 +40,12 @@ class ScanStatus(StrEnum):
     clean = "clean"
 
 
+class ExtractionStatus(StrEnum):
+    pending = "pending"
+    completed = "completed"
+    failed = "failed"
+
+
 class SubscriptionStatus(StrEnum):
     trialing = "trialing"
     active = "active"

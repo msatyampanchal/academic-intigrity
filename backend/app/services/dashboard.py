@@ -8,12 +8,12 @@ from sqlalchemy.orm import Session
 from app.api.deps import Workspace
 from app.core.permissions import P
 from app.core.security import utcnow
-from app.models import AnalysisJob, AuditLog, CreditTransaction, Manuscript, ManuscriptVersion
+from app.models import AnalysisJob, AuditLog, CreditTransaction, Manuscript, ManuscriptVersion, Report
 from app.models.enums import AnalysisType, JobStatus
 from app.schemas.common import Paging
 from app.services import manuscripts
 
-ACTIVITY = ("manuscript", "member", "retention")
+ACTIVITY = ("manuscript", "analysis", "report", "member", "retention")
 
 
 def month_starts(now: datetime, count: int = 12) -> list[datetime]:
@@ -80,6 +80,7 @@ def overview(db: Session, ws: Workspace) -> dict:
             )
         )
         or 0,
+        "reports": db.scalar(select(func.count(Report.id)).where(Report.version_id.in_(versions))) or 0,
         "analyses": [{"type": t, **n} for t, n in jobs.items()],
         "monthly_uploads": [{"month": m.date(), "uploads": uploads.get(m, 0)} for m in months],
         "recent_manuscripts": recent,

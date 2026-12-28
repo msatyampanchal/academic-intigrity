@@ -14,8 +14,14 @@ celery_app.conf.update(
     task_publish_retry=False,
     broker_connection_retry_on_startup=True,
     broker_transport_options={"visibility_timeout": 3600, "socket_connect_timeout": 2},
+    # Kept apart so that a queue of long analyses cannot hold up a password-reset email.
+    task_routes={
+        "app.workers.tasks.extract_text": {"queue": "analysis"},
+        "app.workers.tasks.run_analysis": {"queue": "analysis"},
+    },
     timezone="UTC",
     beat_schedule={
+        "resume-stalled": {"task": "app.workers.tasks.resume_stalled", "schedule": 300.0},
         "retention-sweep": {"task": "app.workers.tasks.retention_sweep", "schedule": 3600.0},
         "housekeeping": {"task": "app.workers.tasks.housekeeping", "schedule": 86400.0},
     },

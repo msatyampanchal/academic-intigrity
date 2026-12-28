@@ -57,6 +57,10 @@ def main() -> None:
     admin.add_argument("--email", required=True)
     admin.add_argument("--name", required=True)
     commands.add_parser("openapi", help="print the OpenAPI document")
+    pmc = commands.add_parser("ingest-pmc", help="Add openly licensed PubMed Central articles to the library")
+    pmc.add_argument("--ids", nargs="*", default=[], help="Article versions, such as PMC10100000.1")
+    pmc.add_argument("--start-after", default="PMC", help="Walk the archive from this id")
+    pmc.add_argument("--limit", type=int, default=0, help="How many archive entries to look at")
     args = parser.parse_args()
 
     if args.command == "openapi":
@@ -67,6 +71,12 @@ def main() -> None:
     with new_session() as db:
         if args.command == "sync-rbac":
             sync_rbac(db)
+        elif args.command == "ingest-pmc":
+            from app.integrations import pmc
+            from app.services import sources
+
+            ids = args.ids + (pmc.list_ids(args.start_after, args.limit) if args.limit else [])
+            print(json.dumps(sources.ingest_pmc(db, ids)))
         else:
             create_admin(db, args.email, args.name, os.environ.get("ADMIN_PASSWORD") or getpass.getpass())
 

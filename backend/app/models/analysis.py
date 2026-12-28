@@ -4,6 +4,7 @@ import uuid
 from datetime import date, datetime
 
 from sqlalchemy import (
+    BigInteger,
     CheckConstraint,
     ForeignKey,
     ForeignKeyConstraint,
@@ -15,7 +16,7 @@ from sqlalchemy import (
     func,
     text,
 )
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.models.base import Base, IdMixin, TenantMixin, TimestampMixin, str_enum
@@ -89,6 +90,7 @@ class SourceDocument(IdMixin, TimestampMixin, Base):
     url: Mapped[str | None] = mapped_column(Text)
     licence: Mapped[str | None] = mapped_column(String(120))
     retrieved_at: Mapped[datetime]
+    is_retracted: Mapped[bool] = mapped_column(server_default=text("false"))
 
     __table_args__ = (
         UniqueConstraint("organisation_id", "provider", "external_id", postgresql_nulls_not_distinct=True),
@@ -101,28 +103,47 @@ class SourcePassage(IdMixin, Base):
     source_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("source_documents.id", ondelete="CASCADE"))
     position: Mapped[int]
     content: Mapped[str] = mapped_column(Text)
-    fingerprint: Mapped[str | None] = mapped_column(String(64), index=True)
+    fingerprints: Mapped[list[int]] = mapped_column(ARRAY(BigInteger))
 
-    __table_args__ = (UniqueConstraint("source_id", "position"),)
+    __table_args__ = (
+        UniqueConstraint("source_id", "position"),
+        Index(None, "fingerprints", postgresql_using="gin"),
+    )
 
 
 class SimilarityMatch(IdMixin, TenantMixin, Base):
+    """Positions only. The wording is read from the encrypted manuscript when someone views it."""
+
     __tablename__ = "similarity_matches"
 
     result_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("analysis_results.id", ondelete="CASCADE"), index=True)
-    passage_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("source_passages.id"), index=True)
+    # Exactly one of the two: a library source, or another manuscript by the same author.
+    source_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("source_documents.id"), index=True)
+    source_version_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("manuscript_versions.id", ondelete="CASCADE"), index=True
+    )
     classification: Mapped[MatchClassification] = mapped_column(
         str_enum(MatchClassification, "match_classification")
     )
     char_start: Mapped[int]
     char_end: Mapped[int]
+    source_char_start: Mapped[int]
+    source_char_end: Mapped[int]
+    # [[word in manuscript, word in source, length], ...] for each identical run.
+    runs: Mapped[list[list[int]]] = mapped_column(JSONB)
     matched_words: Mapped[int]
     strength: Mapped[float] = mapped_column(Numeric(5, 4))
     is_cited: Mapped[bool]
     is_quoted: Mapped[bool]
-    excluded_reason: Mapped[str | None] = mapped_column(String(80))
+    is_common: Mapped[bool]
 
-    __table_args__ = (CheckConstraint("strength BETWEEN 0 AND 1 AND char_end > char_start", name="valid"),)
+    __table_args__ = (
+        CheckConstraint(
+            "strength BETWEEN 0 AND 1 AND char_end > char_start AND source_char_end > source_char_start",
+            name="valid",
+        ),
+        CheckConstraint("num_nonnulls(source_id, source_version_id) = 1", name="one_source"),
+    )
 
 
 class AiDetectionResult(IdMixin, TenantMixin, Base):

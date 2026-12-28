@@ -110,7 +110,7 @@ class Actor:
         self.token = r.json()["session"]["access_token"]
 
     def call(self, method: str, path: str, **kw):
-        headers = {"Authorization": f"Bearer {self.token}"}
+        headers = {"Authorization": f"Bearer {self.token}", **kw.pop("headers", {})}
         if self.org:
             headers["X-Organisation-Id"] = self.org
         return self.http.request(method, f"/api/v1{path}", headers=headers, **kw)

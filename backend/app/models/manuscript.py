@@ -19,7 +19,7 @@ from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base, IdMixin, TenantMixin, TimestampMixin, str_enum
-from app.models.enums import DocumentFormat, ScanStatus
+from app.models.enums import DocumentFormat, ExtractionStatus, ScanStatus
 from app.models.identity import User
 
 
@@ -66,6 +66,12 @@ class ManuscriptVersion(IdMixin, Base):
     page_count: Mapped[int | None]
     word_count: Mapped[int | None]  # filled by text extraction (Phase 2) for binary formats
     language: Mapped[str | None] = mapped_column(String(12))
+    # The extracted text itself is an encrypted object beside the file, never a database column.
+    extraction_status: Mapped[ExtractionStatus] = mapped_column(
+        str_enum(ExtractionStatus, "extraction_status"), server_default="pending"
+    )
+    extraction_error: Mapped[str | None] = mapped_column(String(40))
+    extraction_warnings: Mapped[list] = mapped_column(JSONB, server_default=text("'[]'::jsonb"))
     note: Mapped[str | None] = mapped_column(String(1000))
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
 

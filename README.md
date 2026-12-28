@@ -35,7 +35,7 @@ uv sync && uv run alembic upgrade head && uv run python -m app.cli sync-rbac && 
 Terminal 2, in `backend/`:
 
 ```bash
-uv run celery -A app.workers.celery_app worker -B -l INFO
+uv run celery -A app.workers.celery_app worker -B -Q celery,analysis -l INFO
 ```
 
 Terminal 3, in `frontend/`:

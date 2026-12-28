@@ -19,7 +19,7 @@ from app.models import Manuscript, ManuscriptVersion, ReviewerAssignment, User
 from app.models.enums import AssignmentStatus
 from app.schemas.common import Paging
 from app.services import files, retention
-from app.workers.tasks import dispatch, purge_manuscript
+from app.workers.tasks import dispatch, extract_text, purge_manuscript
 
 
 def visible_to(ws: Workspace) -> ColumnElement[bool]:
@@ -192,6 +192,7 @@ def _store(db: Session, ws: Workspace, version: ManuscriptVersion, data: bytes, 
         db.rollback()
         storage.delete(version.storage_key)
         raise
+    dispatch(extract_text, str(version.id))
 
 
 def delete(db: Session, ws: Workspace, manuscript_id: uuid.UUID) -> None:

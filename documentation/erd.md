@@ -189,6 +189,9 @@ erDiagram
     integer page_count  "nullable"
     integer word_count  "nullable"
     varchar language  "nullable"
+    varchar extraction_status
+    varchar extraction_error  "nullable"
+    jsonb extraction_warnings
     varchar note  "nullable"
     timestamp_with_time_zone created_at
     uuid id PK
@@ -273,6 +276,7 @@ erDiagram
     text url  "nullable"
     varchar licence  "nullable"
     timestamp_with_time_zone retrieved_at
+    boolean is_retracted
     uuid id PK
     timestamp_with_time_zone created_at
     timestamp_with_time_zone updated_at
@@ -281,20 +285,24 @@ erDiagram
     uuid source_id FK
     integer position
     text content
-    varchar fingerprint  "nullable"
+    bigint[] fingerprints
     uuid id PK
   }
   similarity_matches {
     uuid result_id FK
-    uuid passage_id FK
+    uuid source_id FK "nullable"
+    uuid source_version_id FK "nullable"
     varchar classification
     integer char_start
     integer char_end
+    integer source_char_start
+    integer source_char_end
+    jsonb runs
     integer matched_words
     numeric strength
     boolean is_cited
     boolean is_quoted
-    varchar excluded_reason  "nullable"
+    boolean is_common
     uuid id PK
     uuid organisation_id FK
   }
@@ -324,8 +332,9 @@ erDiagram
   organisations |o--o{ source_documents : organisation_id
   source_documents ||--o{ source_passages : source_id
   organisations ||--o{ similarity_matches : organisation_id
-  source_passages ||--o{ similarity_matches : passage_id
   analysis_results ||--o{ similarity_matches : result_id
+  source_documents |o--o{ similarity_matches : source_id
+  manuscript_versions |o--o{ similarity_matches : source_version_id
   organisations ||--o{ ai_detection_results : organisation_id
   analysis_results ||--o{ ai_detection_results : result_id
   document_chunks ||--o{ sentence_analysis : chunk_id
@@ -425,6 +434,8 @@ erDiagram
     varchar verification_code UK
     varchar content_sha256
     jsonb result_ids
+    jsonb options
+    varchar storage_key UK
     timestamp_with_time_zone created_at
     timestamp_with_time_zone revoked_at  "nullable"
     uuid id PK

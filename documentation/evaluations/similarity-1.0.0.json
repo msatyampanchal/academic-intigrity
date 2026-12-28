@@ -1,0 +1,147 @@
+{
+ "corpus": 200,
+ "manuscripts": 40,
+ "detection": {
+  "15 words, 0% edited": "40/40",
+  "15 words, 10% edited": "33/40",
+  "15 words, 20% edited": "21/40",
+  "15 words, 30% edited": "11/40",
+  "40 words, 0% edited": "38/38",
+  "40 words, 10% edited": "39/39",
+  "40 words, 20% edited": "32/39",
+  "40 words, 30% edited": "30/40",
+  "100 words, 0% edited": "40/40",
+  "100 words, 10% edited": "39/39",
+  "100 words, 20% edited": "39/39",
+  "100 words, 30% edited": "28/40"
+ },
+ "reported_words_that_were_planted": 0.895,
+ "background_matches_per_manuscript": 4.7,
+ "background_share_of_text": 0.0113,
+ "seconds_max": 1.48,
+ "candidates_max": 79,
+ "longest_background": [
+  {
+   "words": 58,
+   "common": false,
+   "text": "All claims expressed in this article are solely those of the authors and do not necessarily represent those of their affiliated organizations, or those of the publisher, the editors and the reviewers. Any product that may be evaluated in this article, or claim that may be made by its manufacturer, is not guaranteed or endorsed by the publisher"
+  },
+  {
+   "words": 27,
+   "common": false,
+   "text": "The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest"
+  },
+  {
+   "words": 24,
+   "common": false,
+   "text": "a circular molecule of 15,499 bp in length, containing 13 protein-coding genes, two ribosomal RNAs, 23 transfer RNAs, and a control region. The A + T content of the overall base composition"
+  },
+  {
+   "words": 20,
+   "common": false,
+   "text": "The online version of this article (10.1186/s12864-019-5704-3) contains supplementary material, which is available to authorized users.\n\nThe"
+  },
+  {
+   "words": 19,
+   "common": false,
+   "text": "The online version of this article (10.1186/s12864-019-5704-3) contains supplementary material, which is available to authorized users"
+  },
+  {
+   "words": 18,
+   "common": false,
+   "text": "The online version of this article (10.1186/s40425-019-0603-3) contains supplementary material, which is available to authorized users"
+  },
+  {
+   "words": 18,
+   "common": false,
+   "text": "The online version of this article (10.1186/s40425-019-0603-3) contains supplementary material, which is available to authorized users"
+  },
+  {
+   "words": 18,
+   "common": false,
+   "text": "The online version of this article (10.1186/s12910-019-0368-8) contains supplementary material, which is available to authorized users"
+  },
+  {
+   "words": 18,
+   "common": false,
+   "text": "denaturation at 95°C for 30 s, annealing at 55°C for 30 s, extension at 72°C for 45 s, and a final extension at 72°C"
+  },
+  {
+   "words": 18,
+   "common": false,
+   "text": "The online version of this article (10.1186/s12864-019-5704-3) contains supplementary material, which is available to authorized users"
+  },
+  {
+   "words": 18,
+   "common": false,
+   "text": "The online version of this article (10.1186/s12864-019-5704-3) contains supplementary material, which is available to authorized users"
+  },
+  {
+   "words": 17,
+   "common": false,
+   "text": "The online version of this article (10.1186/s40425-019-0603-3) contains supplementary material, which is available to authorized users"
+  }
+ ],
+ "shortest_background": [
+  {
+   "words": 8,
+   "common": false,
+   "text": "generalized gradient approximation (GGA) using the Perdew–Burke–Ernzerhof (PBE"
+  },
+  {
+   "words": 8,
+   "common": false,
+   "text": "a flow rate of 100 mL min−1"
+  },
+  {
+   "words": 8,
+   "common": false,
+   "text": "and Kyoto Encyclopedia of Genes and Genomes (KEGG"
+  },
+  {
+   "words": 8,
+   "common": false,
+   "text": "the tumor microenvironment (TME), macrophages play a pivotal role in"
+  },
+  {
+   "words": 8,
+   "common": false,
+   "text": "there has been an increasing number of studies"
+  },
+  {
+   "words": 8,
+   "common": false,
+   "text": "and Kyoto Encyclopedia of Genes and Genomes (KEGG"
+  },
+  {
+   "words": 8,
+   "common": false,
+   "text": "The aim of this study is to investigate"
+  },
+  {
+   "words": 8,
+   "common": false,
+   "text": "was approved by the Ethics Committee of the"
+  },
+  {
+   "words": 8,
+   "common": false,
+   "text": "study was approved by the Ethics Committee of"
+  },
+  {
+   "words": 8,
+   "common": false,
+   "text": "was approved by the ethics committee of the"
+  },
+  {
+   "words": 8,
+   "common": false,
+   "text": "was approved by the ethics committee of the"
+  },
+  {
+   "words": 8,
+   "common": false,
+   "text": "was approved by the ethics committee of the"
+  }
+ ]
+}

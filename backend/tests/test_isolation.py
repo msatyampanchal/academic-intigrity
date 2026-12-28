@@ -23,6 +23,8 @@ PUBLIC = {
     "/api/v1/auth/reset-password",
     "/api/v1/invitations/preview",
     "/api/v1/files/{token}",
+    "/api/v1/files/reports/{token}",
+    "/api/v1/verify/{code}",
     "/api/health/live",
     "/api/health/ready",
 }

@@ -2,7 +2,7 @@ import uuid
 from datetime import date, datetime
 from typing import Literal
 
-from app.models.enums import AnalysisType, DocumentFormat, ScanStatus
+from app.models.enums import AnalysisType, DocumentFormat, ExtractionStatus, ScanStatus
 from app.schemas.common import Out
 
 
@@ -16,6 +16,9 @@ class VersionOut(Out):
     scan_status: ScanStatus
     page_count: int | None
     word_count: int | None
+    language: str | None
+    extraction_status: ExtractionStatus
+    extraction_error: str | None
     note: str | None
     created_at: datetime
 
@@ -72,6 +75,7 @@ class DashboardOut(Out):
     versions: int
     storage_bytes: int
     credits: int
+    reports: int
     analyses: list[AnalysisCount]
     monthly_uploads: list[MonthlyUploads]
     recent_manuscripts: list[ManuscriptSummary]

@@ -1,0 +1,502 @@
+{
+ "summary": {
+  "articles": 56,
+  "failed": [],
+  "recall_median": 0.985,
+  "recall_10th_percentile": 0.956,
+  "order_median": 1.0,
+  "references_found": 54,
+  "lowest": [
+   {
+    "id": "PMC10100009.1",
+    "words": 5111,
+    "recall": 0.8490650044523598,
+    "order": 0.9983757444504602,
+    "references": false,
+    "language": "en"
+   },
+   {
+    "id": "PMC10100000.1",
+    "words": 11232,
+    "recall": 0.9329795299469295,
+    "order": 0.9996712148610882,
+    "references": true,
+    "language": "en"
+   },
+   {
+    "id": "PMC10100004.1",
+    "words": 6192,
+    "recall": 0.9347718253968254,
+    "order": 0.9997313994090787,
+    "references": true,
+    "language": "en"
+   },
+   {
+    "id": "PMC10100005.1",
+    "words": 5367,
+    "recall": 0.9374788779993241,
+    "order": 0.9996357012750455,
+    "references": true,
+    "language": "en"
+   },
+   {
+    "id": "PMC7800000.1",
+    "words": 1332,
+    "recall": 0.9446494464944649,
+    "order": 1.0,
+    "references": true,
+    "language": "en"
+   }
+  ]
+ },
+ "articles": [
+  {
+   "id": "PMC10100000.1",
+   "words": 11232,
+   "recall": 0.9329795299469295,
+   "order": 0.9996712148610882,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC11200000.1",
+   "words": 18650,
+   "recall": 0.9696784874096018,
+   "order": 0.9995483288166215,
+   "references": false,
+   "language": "en"
+  },
+  {
+   "id": "PMC12000001.1",
+   "words": 12665,
+   "recall": 0.985797827903091,
+   "order": 0.9995747395279608,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC6500000.1",
+   "words": 6514,
+   "recall": 0.9893048128342246,
+   "order": 1.0,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC7800000.1",
+   "words": 1332,
+   "recall": 0.9446494464944649,
+   "order": 1.0,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC8900009.1",
+   "words": 3299,
+   "recall": 0.987987987987988,
+   "order": 1.0,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC9500003.1",
+   "words": 8397,
+   "recall": 0.9869487838639509,
+   "order": 1.0,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC10100003.1",
+   "words": 11126,
+   "recall": 0.972331240188383,
+   "order": 0.999189134400973,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC11200001.1",
+   "words": 11169,
+   "recall": 0.9627919608908202,
+   "order": 0.9997158687313539,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC12000002.1",
+   "words": 9105,
+   "recall": 0.9848917925683952,
+   "order": 0.9993760399334443,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC6500001.1",
+   "words": 11406,
+   "recall": 0.9867300131061599,
+   "order": 0.9991672218520986,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC7800001.1",
+   "words": 1401,
+   "recall": 0.9692307692307692,
+   "order": 1.0,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC8900010.1",
+   "words": 10247,
+   "recall": 0.9816031537450722,
+   "order": 0.9992316557817903,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC9500007.1",
+   "words": 6488,
+   "recall": 0.9928665785997358,
+   "order": 0.9992,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC10100004.1",
+   "words": 6192,
+   "recall": 0.9347718253968254,
+   "order": 0.9997313994090787,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC11200002.1",
+   "words": 8552,
+   "recall": 0.9707300275482094,
+   "order": 0.9996436208125445,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC12000003.1",
+   "words": 14312,
+   "recall": 0.9621460082538779,
+   "order": 0.9986571172784243,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC6500002.1",
+   "words": 8088,
+   "recall": 0.9873737373737373,
+   "order": 0.9993000466635558,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC7800003.1",
+   "words": 1423,
+   "recall": 0.9789674952198852,
+   "order": 0.9980353634577603,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC8900011.1",
+   "words": 15600,
+   "recall": 0.988577244967202,
+   "order": 0.9996558054153282,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC9500009.1",
+   "words": 8492,
+   "recall": 0.9723145071982281,
+   "order": 0.9985665137614679,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC10100005.1",
+   "words": 5367,
+   "recall": 0.9374788779993241,
+   "order": 0.9996357012750455,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC11200003.1",
+   "words": 6040,
+   "recall": 0.967481662591687,
+   "order": 0.999491998983998,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC12000004.1",
+   "words": 8148,
+   "recall": 0.9746079163554892,
+   "order": 0.9992291880781089,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC6500003.1",
+   "words": 4070,
+   "recall": 0.9964507542147294,
+   "order": 1.0,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC7800004.1",
+   "words": 1338,
+   "recall": 0.9792746113989638,
+   "order": 0.9982238010657194,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC8900012.1",
+   "words": 9357,
+   "recall": 0.987109375,
+   "order": 0.9994046437785274,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC9500010.1",
+   "words": 9732,
+   "recall": 0.9790521978021978,
+   "order": 0.9996478253213594,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC10100009.1",
+   "words": 5111,
+   "recall": 0.8490650044523598,
+   "order": 0.9983757444504602,
+   "references": false,
+   "language": "en"
+  },
+  {
+   "id": "PMC11200005.1",
+   "words": 7104,
+   "recall": 0.9606719367588933,
+   "order": 0.9993793959453868,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC12000005.1",
+   "words": 8367,
+   "recall": 0.9781794137094997,
+   "order": 0.9995474089160443,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC6500004.1",
+   "words": 7768,
+   "recall": 0.9910986775178027,
+   "order": 0.999742864489586,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC7800005.1",
+   "words": 1334,
+   "recall": 0.9713261648745519,
+   "order": 1.0,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC8900028.1",
+   "words": 6617,
+   "recall": 0.9884267631103074,
+   "order": 0.9992660550458715,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC9500012.1",
+   "words": 9514,
+   "recall": 0.9686111933668937,
+   "order": 1.0,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC10100010.1",
+   "words": 2629,
+   "recall": 0.99721059972106,
+   "order": 0.9978991596638656,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC11200006.1",
+   "words": 9227,
+   "recall": 0.9943167140273831,
+   "order": 0.9992193598750976,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC12000006.1",
+   "words": 4120,
+   "recall": 0.9855351976856316,
+   "order": 0.9995090819833088,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC6500005.1",
+   "words": 5943,
+   "recall": 0.986517719568567,
+   "order": 1.0,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC7800006.1",
+   "words": 1382,
+   "recall": 0.9881889763779528,
+   "order": 1.0,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC8900029.1",
+   "words": 13767,
+   "recall": 0.9792870226856418,
+   "order": 0.99913307325531,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC9500013.1",
+   "words": 7061,
+   "recall": 0.9857233502538071,
+   "order": 1.0,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC10100011.1",
+   "words": 5506,
+   "recall": 0.9968073785030153,
+   "order": 0.9992874955468471,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC11200007.1",
+   "words": 8383,
+   "recall": 0.9777252784340196,
+   "order": 0.9998264491496008,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC12000007.1",
+   "words": 7743,
+   "recall": 0.9755984197071811,
+   "order": 0.9997605363984674,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC6500006.1",
+   "words": 11674,
+   "recall": 0.9877278469590327,
+   "order": 0.9992671308171491,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC7800007.1",
+   "words": 1267,
+   "recall": 0.9908925318761385,
+   "order": 1.0,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC8900032.1",
+   "words": 8128,
+   "recall": 0.986433662911014,
+   "order": 0.9995320542817033,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC9500014.1",
+   "words": 8234,
+   "recall": 0.9912629070691025,
+   "order": 1.0,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC10100012.1",
+   "words": 2034,
+   "recall": 0.985981308411215,
+   "order": 1.0,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC11200008.1",
+   "words": 8063,
+   "recall": 0.9648921961457737,
+   "order": 0.9996015142458657,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC12000008.1",
+   "words": 8266,
+   "recall": 0.9912260447933503,
+   "order": 0.9997665732959851,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC6500007.1",
+   "words": 9443,
+   "recall": 0.9966377136452788,
+   "order": 0.9994370954123276,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC7800008.1",
+   "words": 1079,
+   "recall": 0.9888268156424581,
+   "order": 1.0,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC8900039.1",
+   "words": 3308,
+   "recall": 0.9909766454352441,
+   "order": 1.0,
+   "references": true,
+   "language": "en"
+  },
+  {
+   "id": "PMC9500018.1",
+   "words": 7080,
+   "recall": 0.9672048435923309,
+   "order": 1.0,
+   "references": true,
+   "language": "en"
+  }
+ ]
+}

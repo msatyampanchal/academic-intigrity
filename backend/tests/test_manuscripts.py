@@ -125,8 +125,9 @@ def test_files_are_encrypted_at_rest_and_download_round_trips(user, client):
     secret = b"The unpublished finding is forty-two."
     before = set(stored_files())
     m = a.upload(content=secret, filename='my "paper"\r\nX: é.txt').json()
-    (path,) = set(stored_files()) - before
-    assert secret not in path.read_bytes() and path.stat().st_mode & 0o077 == 0
+    created = set(stored_files()) - before
+    assert len(created) == 2  # the file and its extracted text
+    assert all(secret not in p.read_bytes() and p.stat().st_mode & 0o077 == 0 for p in created)
 
     link = a.post(f"/manuscripts/{m['id']}/versions/{m['latest_version']['id']}/download-link").json()["url"]
     r = client.get(link)
@@ -203,7 +204,7 @@ def test_failed_purge_is_retried_by_the_sweep(user, db, monkeypatch):
     m = a.upload().json()
     monkeypatch.setattr("app.services.manuscripts.dispatch", lambda *_: None)  # broker down
     a.call("DELETE", f"/manuscripts/{m['id']}")
-    assert len(set(stored_files()) - before) == 1
+    assert len(set(stored_files()) - before) == 2
     retention_sweep()
     assert set(stored_files()) == before
 

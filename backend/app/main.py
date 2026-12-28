@@ -4,7 +4,7 @@ from fastapi import APIRouter, FastAPI
 from fastapi.responses import JSONResponse
 from starlette.formparsers import MultiPartParser
 
-from app.api.v1 import admin, auth, manuscripts, me, organisation
+from app.api.v1 import admin, analysis, auth, manuscripts, me, organisation
 from app.core.config import get_settings
 from app.core.errors import install_error_handlers
 from app.core.middleware import BodyLimitMiddleware, RequestContextMiddleware
@@ -47,6 +47,11 @@ def create_app() -> FastAPI:
         manuscripts.router,
         manuscripts.files_router,
         manuscripts.dashboard_router,
+        analysis.manuscript_router,
+        analysis.router,
+        analysis.reports_router,
+        analysis.report_files_router,
+        analysis.verify_router,
         admin.router,
     ):
         v1.include_router(router)

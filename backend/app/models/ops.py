@@ -23,6 +23,8 @@ class Report(IdMixin, TenantMixin, Base):
     verification_code: Mapped[str] = mapped_column(String(40), unique=True)
     content_sha256: Mapped[str] = mapped_column(String(64))
     result_ids: Mapped[list] = mapped_column(JSONB)
+    options: Mapped[dict] = mapped_column(JSONB, server_default=text("'{}'::jsonb"))
+    storage_key: Mapped[str] = mapped_column(String(300), unique=True)
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     revoked_at: Mapped[datetime | None]
 

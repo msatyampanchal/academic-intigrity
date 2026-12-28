@@ -11,6 +11,7 @@ from app.core.audit import audit
 from app.core.security import utcnow
 from app.integrations.storage import get_storage
 from app.models import (
+    AnalysisJob,
     Citation,
     DataRetentionSetting,
     DocumentChunk,
@@ -19,13 +20,15 @@ from app.models import (
     ManuscriptReference,
     ManuscriptVersion,
     Notification,
+    Report,
     UserSession,
     UserToken,
 )
+from app.services import pipeline
 
 log = logging.getLogger(__name__)
 
-CONTENT_TABLES = (Citation, ManuscriptReference, DocumentChunk, DocumentSection)
+CONTENT_TABLES = (AnalysisJob, Citation, ManuscriptReference, DocumentChunk, DocumentSection)
 
 
 def mark_deleted(
@@ -62,6 +65,11 @@ def purge(db: Session, manuscript_id: uuid.UUID) -> None:
         )
     ).all()
     for version in versions:
+        reports = select(Report).where(Report.version_id == version.id)
+        for report in db.scalars(reports):
+            get_storage().delete(report.storage_key)
+            db.delete(report)
+        get_storage().delete(pipeline.text_key(version))
         assert version.storage_key  # noqa: S101 - filtered above
         get_storage().delete(version.storage_key)
         version.storage_key = None
