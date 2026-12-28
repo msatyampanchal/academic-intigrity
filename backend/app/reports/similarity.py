@@ -13,7 +13,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import CondPageBreak, KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 from app.schemas.analysis import ExclusionsIn, MatchOut, ParaphraseOut, SimilarityOut
 
@@ -227,6 +227,7 @@ def render(
             )
     if reworded:
         story += [
+            CondPageBreak(60 * mm),  # keeps the heading with the first passage
             _p("Possible paraphrases", H2),
             _p(
                 "A language model judged these passages close in meaning to a source. It can be wrong, and "
