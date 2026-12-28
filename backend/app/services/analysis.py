@@ -19,13 +19,14 @@ from app.engines.similarity.score import Exclusions, Scorable
 from app.engines.similarity.text import tokenize
 from app.integrations.storage import ObjectMissing
 from app.models import AnalysisJob, AnalysisResult, Manuscript, ManuscriptVersion, SimilarityMatch, SourceDocument
-from app.models.enums import AnalysisType, ExtractionStatus, JobStatus, ResultOutcome
+from app.models.enums import AnalysisType, ExtractionStatus, JobStatus, MatchClassification, ResultOutcome
 from app.schemas.analysis import (
     CoverageOut,
     ExcerptOut,
     JobOut,
     LimitationOut,
     MatchOut,
+    ParaphraseOut,
     SectionOut,
     SimilarityOut,
     SourceOut,
@@ -39,6 +40,10 @@ LIMITATIONS = {
     "is original.",
     "reworded": "Wording that is identical or lightly edited is detected. Paraphrased and translated text usually is "
     "not.",
+    "paraphrase_uncertain": "Reworded passages are found by a language model. It misses some, and it also flags "
+    "unrelated text about the same subject. They are not part of the percentage. Read each one.",
+    "paraphrase_library_only": "Reworded passages are looked for in the source library only, not in the author's other "
+    "manuscripts.",
     "citation_nearby": "“Citation nearby” means a citation appears in the same sentence. It does not confirm that it "
     "refers to the matched source.",
     "no_reference_list": "No reference list was recognised, so references are counted as ordinary text.",
@@ -230,14 +235,18 @@ def similarity(db: Session, ws: Workspace, job_id: uuid.UUID, ex: Exclusions) ->
     shown = [r for r in rows if _source_key(r) in described]
     parts, total = result.summary["parts"], result.summary["words"]
     scorable = {r.id: _scorable(r) for r in shown}
-    everything = list(scorable.values())
+    reworded = [r for r in shown if r.classification is MatchClassification.potential_paraphrase]
+    shown = [r for r in shown if r.classification is not MatchClassification.potential_paraphrase]
+    everything = [scorable[r.id] for r in shown]
     in_scope = score.words_in_scope(total, parts, ex)
     covered = score.covered(everything, parts, ex)
 
     def percent(words: int, of: int) -> float:
         return round(100 * words / of, 1) if of else 0.0
 
-    matches = _matches(db, ws, job, shown, scorable, texts, parts, ex) if shown else []
+    document = read_text(db, ws, job.version_id) if rows else None
+    matches = _matches(document, shown, scorable, texts, parts, ex) if document else []
+    paraphrases = _paraphrases(document, reworded, scorable, texts, ex) if document else []
     out_sources = []
     for key, info in described.items():
         mine = [scorable[r.id] for r in shown if _source_key(r) == key]
@@ -247,6 +256,7 @@ def similarity(db: Session, ws: Workspace, job_id: uuid.UUID, ex: Exclusions) ->
                 **info,
                 id=key,
                 matches=sum(m.included and m.source_id == key for m in matches),
+                paraphrases=sum(p.included and p.source_id == key for p in paraphrases),
                 words=words,
                 percent=percent(words, in_scope),
                 excluded=key in ex.sources,
@@ -267,7 +277,8 @@ def similarity(db: Session, ws: Workspace, job_id: uuid.UUID, ex: Exclusions) ->
         total_words=total,
         sources=sorted(out_sources, key=lambda s: (-s.words, s.title)),
         matches=matches,
-        hidden_matches=len(rows) - len(shown),
+        paraphrases=paraphrases,
+        hidden_matches=len(rows) - len(shown) - len(reworded),
         sections=_section_figures(parts, covered, ex, percent),
         coverage=CoverageOut.model_validate(result.coverage),
         limitations=[LimitationOut(code=c, text=LIMITATIONS[c]) for c in LIMITATIONS if c in result.limitations],
@@ -338,16 +349,13 @@ def _describe_sources(
 
 
 def _matches(
-    db: Session,
-    ws: Workspace,
-    job: AnalysisJob,
+    document: ExtractedDocument,
     rows: list[SimilarityMatch],
     scorable: dict[uuid.UUID, Scorable],
     texts: dict[str, str],
     parts: list[dict],
     ex: Exclusions,
 ) -> list[MatchOut]:
-    document = read_text(db, ws, job.version_id)
     tokens = tokenize(document.text)
     source_tokens = {key: tokenize(text) for key, text in texts.items()}
     part_starts = [p["start"] for p in parts]
@@ -379,6 +387,42 @@ def _matches(
                     text=source_text[a:b],
                     after=source_text[b : b + CONTEXT],
                     identical=[(theirs[j].start - a, theirs[j + n - 1].end - a) for _, j, n in r.runs],
+                ),
+            )
+        )
+    return out
+
+
+def _paraphrases(
+    document: ExtractedDocument,
+    rows: list[SimilarityMatch],
+    scorable: dict[uuid.UUID, Scorable],
+    texts: dict[str, str],
+    ex: Exclusions,
+) -> list[ParaphraseOut]:
+    starts = [s.start for s in document.sections]
+    out = []
+    for r in rows:
+        key, a, b = _source_key(r), r.source_char_start, r.source_char_end
+        section = document.sections[max(0, bisect_right(starts, r.char_start) - 1)].kind
+        out.append(
+            ParaphraseOut(
+                id=r.id,
+                source_id=key,
+                char_start=r.char_start,
+                char_end=r.char_end,
+                words=r.matched_words,
+                similarity=float(r.strength),
+                section=section,
+                page=bisect_right(document.page_starts, r.char_start) or None,
+                quoted=r.is_quoted,
+                cited=r.is_cited,
+                included=scorable[r.id].included(ex) and not (section == "front_matter" and ex.front_matter),
+                source=ExcerptOut(
+                    before=texts[key][max(0, a - CONTEXT) : a],
+                    text=texts[key][a:b],
+                    after=texts[key][b : b + CONTEXT],
+                    identical=[],
                 ),
             )
         )

@@ -61,6 +61,8 @@ def main() -> None:
     pmc.add_argument("--ids", nargs="*", default=[], help="Article versions, such as PMC10100000.1")
     pmc.add_argument("--start-after", default="PMC", help="Walk the archive from this id")
     pmc.add_argument("--limit", type=int, default=0, help="How many archive entries to look at")
+    index = commands.add_parser("index-meaning", help="Prepare library sources for paraphrase detection")
+    index.add_argument("--limit", type=int, default=0, help="Stop after this many sources")
     args = parser.parse_args()
 
     if args.command == "openapi":
@@ -77,6 +79,18 @@ def main() -> None:
 
             ids = args.ids + (pmc.list_ids(args.start_after, args.limit) if args.limit else [])
             print(json.dumps(sources.ingest_pmc(db, ids)))
+        elif args.command == "index-meaning":
+            from app.services import meaning
+
+            embed = meaning.embedder()
+            if embed is None:
+                raise SystemExit("Install the model first: python -m app.integrations.model var/models")
+            done = 0
+            while (not args.limit or done < args.limit) and meaning.index_next(db, embed):
+                done += 1
+                if done % 100 == 0:
+                    print(f"{done} sources indexed", flush=True)
+            print(f"{done} sources indexed. Paraphrase detection covers {meaning.searchable(db)}.")
         else:
             create_admin(db, args.email, args.name, os.environ.get("ADMIN_PASSWORD") or getpass.getpass())
 

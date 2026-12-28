@@ -59,10 +59,11 @@ Extracted manuscript text is an encrypted file in storage, not a table. `similar
 
 `source_passages` holds the text of openly licensed sources and their fingerprints. Measured with 1,939 articles: 55,622 passages, 187 MB in total, of which the fingerprint index is 112 MB. That is about 100 MB per 1,000 articles.
 
+`source_sentences` holds one vector (`halfvec(384)`, pgvector 0.7 or later) for each library sentence, with an HNSW index. Measured with about 50,000 sentences from 300 articles: 102 MB, so allow about 350 MB per 1,000 articles. Manuscript vectors are never stored.
+
 ## Planned
 
 | Change | When | Why not now |
 |---|---|---|
-| Vector column and HNSW index on `source_passages` | With semantic matching | Its size depends on the embedding model, to be chosen by benchmark |
 | Row-level security | Before institutional customers | Isolation is enforced and tested in the API today. RLS adds a second barrier inside the database, and needs a restricted database role |
 | Partitioning of `audit_logs`, `api_usage` and `source_passages` | When size requires it | Adds complexity with no benefit at the current size |

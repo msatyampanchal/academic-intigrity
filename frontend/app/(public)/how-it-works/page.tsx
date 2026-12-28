@@ -27,8 +27,12 @@ export default function HowItWorks() {
       <p>
         A similarity check finds wording that is identical or lightly edited in the source library, and shows each passage
         beside its source. The library holds openly licensed articles from PubMed Central. Websites, subscription journals
-        and student papers are not searched, and paraphrased or translated text usually is not found, so a low figure does
-        not show that a text is original.
+        and student papers are not searched, and translated text usually is not found, so a low figure does not show that a
+        text is original.
+      </p>
+      <p>
+        The check also lists passages that may restate a source in other words. A language model on our own servers finds
+        them. It misses some and flags some unrelated text, so they never count towards the percentage.
       </p>
       <p>
         The percentage is the number of distinct words found in a source, divided by the words compared. You can leave out

@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { SelectField } from "@/components/ui/field";
 import { Badge } from "@/components/ui/surface";
-import { type Passage, positionConverter, sectionName, segments } from "@/services/similarity";
+import { kindNames, type Passage, positionConverter, sectionName, segments } from "@/services/similarity";
 import { formatDate } from "@/services/utils";
 import type { DocumentText, SimilaritySource } from "@/types/api";
 import { words } from "./start";
@@ -39,8 +39,9 @@ export function PassagePanel({ doc, passages, selected, onSelect, sources }: {
         </div>
       </div>
       <div className="flex flex-wrap gap-1.5">
-        <Badge tone={match.classification === "exact" ? "info" : "success"}>
-          {match.classification === "exact" ? "Word for word" : `Lightly edited, ${Math.round(match.strength * 100)}% identical`}
+        <Badge tone={match.kind === "exact" ? "info" : match.kind === "edited" ? "success" : "neutral"}>
+          {kindNames[match.kind]}
+          {match.kind === "edited" && `, ${Math.round(match.strength * 100)}% identical`}
         </Badge>
         <Badge>{words(match.words)}</Badge>
         <Badge>{sectionName(match.section)}</Badge>
@@ -49,6 +50,12 @@ export function PassagePanel({ doc, passages, selected, onSelect, sources }: {
         {match.quoted && <Badge>In quotation marks</Badge>}
         {match.common && <Badge>Common phrase</Badge>}
       </div>
+      {match.kind === "reworded" && (
+        <p className="text-sm text-ink-2">
+          A language model judged these close in meaning ({match.strength.toFixed(2)} out of 1). It can be wrong, and restating a
+          cited source is normal. Not part of the percentage.
+        </p>
+      )}
       {passage.matches.length > 1 && (
         <SelectField
           label={`Found in ${passage.matches.length} places`}

@@ -22,6 +22,7 @@ os.environ.update(
     EMAIL_FILE_PATH=str(_tmp / "outbox"),
     COOKIE_SECURE="false",
     MAX_UPLOAD_MB="2",
+    EMBEDDING_MODEL_PATH=str(_tmp / "no-model"),  # tests that need meaning supply their own vectors
 )
 
 import pytest

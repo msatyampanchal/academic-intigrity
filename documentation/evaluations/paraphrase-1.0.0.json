@@ -1,0 +1,222 @@
+{
+ "model": "all-MiniLM-L6-v2",
+ "engine_version": "1.0.0",
+ "library_papers": 92,
+ "library_sentences": 14244,
+ "unrelated_papers": {
+  "papers": 80,
+  "sentences_flagged": "93/11495",
+  "share_flagged": 0.0081,
+  "findings_median": 0,
+  "findings_90th_percentile": 3,
+  "examples": [
+   {
+    "similarity": 0.81,
+    "paper": "Tumor volume was calculated according to the following formula: volume = width2 × length/2.[ 18 ] In addition, the growth of the tumor was recorded by the in vivo imaging system (Lumina III) on days 0, 3, 7, and 10.",
+    "source": "The length (L, mm) of the longest tumor axis and the length (W, mm) of the axis vertical to the longest axis (width) were measured with a slide caliper, to obtain the tumor volume (V, mm3), which was calculated using the"
+   },
+   {
+    "similarity": 0.77,
+    "paper": "Here we report and characterize the complete plastid genome sequence of D. cambodiana. The complete plastome is 156,697 bp in length.",
+    "source": "The plastid genome (plastome) sequences from the monotypic endemic genus of Korea, Coreanomecon hylomeconoides Nakai, were completed in this study (NCBI No. KT274030). The complete plastome size was 158,824 bp in length,"
+   },
+   {
+    "similarity": 0.79,
+    "paper": "ANOVA followed by LSD (equal variances assumed) post hoc analyses or Dunnett's T3 (equal variances not assumed) test was performed to assess differences among 3, 4 or 5 groups.",
+    "source": "For multiple group comparisons, analysis of variance (ANOVA) tests was used, followed by post hoc analyses."
+   },
+   {
+    "similarity": 0.94,
+    "paper": "Categorical variables were summarized as numbers and percentages.",
+    "source": "Numbers and percentage were used for categorical variables."
+   },
+   {
+    "similarity": 0.82,
+    "paper": "All the 13 PCGs begin with ATG as start codon. ND1, ATP8, ATP6, ND3, ND4L, ND5 and CYTB genes are terminated with TAA as stop codon; COII, COIII and ND4 end with a single stop nucleotide T, ND2 ends with TAG, COI ends wi",
+    "source": "All the 13 protein-coding genes initiated with ATG as the start codon, except for COI, which began with GTG. Nine protein-coding genes ended with complete stop codons (TAA, TAG, and AGG), and the other four genes termina"
+   },
+   {
+    "similarity": 0.73,
+    "paper": "Thirteen protein-coding genes can be classified into two categories: ND1, ND2, COX1, COX2, ATP8, ATP6, COX3, ND3, ND4L, ND4, ND5 and CYTB were encoded by the light strand, only ND6 was encoded by the heavy strand.",
+    "source": "Nine genes (ND6 and eight tRNA genes) are encoded on the light strand (L-strand) and the remainders are on the heavy strand (H-strand)."
+   },
+   {
+    "similarity": 0.76,
+    "paper": "Standard descriptive statistics are reported as mean and median value for continuous and ordinal variables. Numbers and percentage were used for categorical variables.",
+    "source": "Descriptive continuous variables were expressed with mean ± standard deviation. Descriptive categorical variable were summarized using frequencies and percentages."
+   },
+   {
+    "similarity": 0.97,
+    "paper": "All authors read and approved the final manuscript.",
+    "source": "All authors have read, approved the final manuscript."
+   },
+   {
+    "similarity": 0.75,
+    "paper": "The protein-coding genes are normally initiated with the codon ATG, but also GTG, ATA, ATT, and ATG, and with five types of stop codons (TAA, TAG, AGA, TA−, T–).",
+    "source": "Ten protein-coding genes (ND1, ND2, COX2, ATP8, ATP6, COX3, ND3, ND4L, ND5 and CYTB) started with an ATG initiation codon, COX1 and ND4 started with a GTG initiation codon, while ND6 used CAT as the initiation codon."
+   },
+   {
+    "similarity": 0.8,
+    "paper": "A.G.L., A.R., D.Z., A.G., L.I. and M.B. discussed the data. All co‐authors reviewed the manuscript, and approved its final form.",
+    "source": "G.Y., H.Z., X.Z., Y.G., J.Z., Z.C., C.D., L.L., J.Q., X.Z., and X.J. analyzed data. G.Y., Y.C., and N.Y. wrote the paper. X.W., W.G., Y.C., J.D., J.X., and K.Z. revised the paper. All authors have read, approved the fina"
+   },
+   {
+    "similarity": 0.72,
+    "paper": "All experiments used young adult wild-type C57BL/6J mice or hybrid C57BL/6J mice on Sv129 background (∼8 weeks old and 20–30 g at the start of experiments; approximately equal number of males and females were used; Jacks",
+    "source": "C57BL/6J mice (male, 6–8 weeks, mean bodyweight of 20–30 g) were obtained from the Experimental Animal Center of Wenzhou Medical University (no. SCXK [ZJ] 2015‐0001). The mice were kept under normal conditions (21–25 °C,"
+   },
+   {
+    "similarity": 0.74,
+    "paper": "Thirteen protein-coding genes can be classified into two categories: ND1, ND2, COX1, COX2, ATP8, ATP6, COX3, ND3, ND4L, ND4, ND5 and CYTB were encoded by the light strand, only ND6 was encoded by the heavy strand. Ten pr",
+    "source": "All coding genes are encoded on the heavy strand, except ND6 and eight tRNA genes. The protein-coding genes are normally initiated with the codon ATG, but also GTG, ATA, ATT, and ATG, and with five types of stop codons ("
+   },
+   {
+    "similarity": 0.85,
+    "paper": "The libraries were sequenced on an Illumina NovaSeq 6000 platform, and 150 bp paired‐end reads were generated.",
+    "source": "Libraries were sequenced aiming to have ≈5000 reads per cell via Illumina NovaSeq with paired‐end 50 bp reads."
+   },
+   {
+    "similarity": 0.77,
+    "paper": "The plastome with 129 annotated unique genes includes 84 protein-coding genes, 37 tRNA genes, and 8 rRNA genes. Using the whole chloroplast genome sequences alignment of 16 Solanaceae species a phylogenetic hypothesis is",
+    "source": "In total, 130 genes were annotated, including 86 protein coding genes, 36 tRNA genes and 8 rRNA genes. Phylogenetic analysis of 56 chloroplast genes placed this genome of S. parvifolium var. parvifolium within the family"
+   },
+   {
+    "similarity": 0.85,
+    "paper": "Y.C. and M.Y. contributed equally to this work.",
+    "source": "G.Y., Y.C., and N.Y. contributed equally to this work."
+   }
+  ]
+ },
+ "rewritten_passages": {
+  "found": "13/16",
+  "right_paper": "15/16",
+  "found_by_exact_matching": "0/16",
+  "with_a_wrong_source_as_well": 0,
+  "outcomes": [
+   {
+    "source": "PMC12000007.1",
+    "found": true,
+    "right_paper": true,
+    "wrong_sources": 0,
+    "found_by_exact_matching": false
+   },
+   {
+    "source": "PMC6500006.1",
+    "found": false,
+    "right_paper": true,
+    "wrong_sources": 0,
+    "found_by_exact_matching": false
+   },
+   {
+    "source": "PMC11200008.1",
+    "found": true,
+    "right_paper": true,
+    "wrong_sources": 0,
+    "found_by_exact_matching": false
+   },
+   {
+    "source": "PMC8900047.1",
+    "found": true,
+    "right_paper": true,
+    "wrong_sources": 0,
+    "found_by_exact_matching": false
+   },
+   {
+    "source": "PMC10100003.1",
+    "found": true,
+    "right_paper": true,
+    "wrong_sources": 0,
+    "found_by_exact_matching": false
+   },
+   {
+    "source": "PMC12000007.1",
+    "found": true,
+    "right_paper": true,
+    "wrong_sources": 0,
+    "found_by_exact_matching": false
+   },
+   {
+    "source": "PMC9500022.1",
+    "found": true,
+    "right_paper": true,
+    "wrong_sources": 0,
+    "found_by_exact_matching": false
+   },
+   {
+    "source": "PMC11200000.1",
+    "found": true,
+    "right_paper": true,
+    "wrong_sources": 0,
+    "found_by_exact_matching": false
+   },
+   {
+    "source": "PMC12000007.1",
+    "found": true,
+    "right_paper": true,
+    "wrong_sources": 0,
+    "found_by_exact_matching": false
+   },
+   {
+    "source": "PMC6500009.1",
+    "found": true,
+    "right_paper": true,
+    "wrong_sources": 0,
+    "found_by_exact_matching": false
+   },
+   {
+    "source": "PMC11200000.1",
+    "found": false,
+    "right_paper": true,
+    "wrong_sources": 0,
+    "found_by_exact_matching": false
+   },
+   {
+    "source": "PMC6500000.1",
+    "found": true,
+    "right_paper": true,
+    "wrong_sources": 0,
+    "found_by_exact_matching": false
+   },
+   {
+    "source": "PMC6500000.1",
+    "found": true,
+    "right_paper": true,
+    "wrong_sources": 0,
+    "found_by_exact_matching": false
+   },
+   {
+    "source": "PMC11200002.1",
+    "found": true,
+    "right_paper": true,
+    "wrong_sources": 0,
+    "found_by_exact_matching": false
+   },
+   {
+    "source": "PMC6500008.1",
+    "found": true,
+    "right_paper": true,
+    "wrong_sources": 0,
+    "found_by_exact_matching": false
+   },
+   {
+    "source": "PMC12000012.1",
+    "found": false,
+    "right_paper": false,
+    "wrong_sources": 0,
+    "found_by_exact_matching": false
+   }
+  ]
+ },
+ "parasci_single_sentences": {
+  "ACL": {
+   "pairs_exact_matching_misses": 463,
+   "close_enough_alone": 0.369,
+   "close_enough_with_a_neighbour": 0.641
+  },
+  "arXiv": {
+   "pairs_exact_matching_misses": 451,
+   "close_enough_alone": 0.18,
+   "close_enough_with_a_neighbour": 0.428
+  }
+ }
+}

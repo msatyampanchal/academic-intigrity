@@ -25,7 +25,7 @@ The [recommended release order](02-feature-prioritisation.md#a-recommended-chang
 | Exact and near-exact matching, unique-coverage score | Done and [measured](15-similarity-evaluation.md) |
 | Exclusions, side-by-side view, PDF report, verification | Done |
 | Targets agreed with an academic adviser, and a set labelled by people | **Open** |
-| Semantic matching for paraphrase | **Open.** Needs an embedding model chosen by benchmark |
+| Possible paraphrases, listed apart from the percentage | Done and [measured](15-similarity-evaluation.md#finding-reworded-passages) on a small set |
 | OCR for scans | **Open.** Scans are refused with an explanation |
 
 ## Start now, because they take longest

@@ -1,6 +1,6 @@
 # Datasets
 
-Data is not stored in git. This folder holds the rules and, later, one manifest per dataset.
+Data is not stored in git, except the small set in [paraphrase](paraphrase/README.md). This folder holds the rules and, later, one manifest per dataset.
 
 - Use only synthetic, public-domain, openly licensed or explicitly authorised text.
 - **Never add a customer's manuscript.**

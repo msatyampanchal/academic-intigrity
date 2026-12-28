@@ -13,13 +13,13 @@ from app.core.db import get_engine
 from app.core.security import utcnow
 from app.engines.document import ExtractedDocument
 from app.engines.extraction import ExtractionFailed, extract
-from app.engines.similarity import engine
+from app.engines.similarity import embedding, engine, paraphrase
 from app.engines.similarity.engine import Cancelled, Source
 from app.engines.similarity.text import tokenize
 from app.integrations.storage import get_storage
 from app.models import AnalysisJob, AnalysisResult, Manuscript, ManuscriptVersion, Notification, SimilarityMatch
 from app.models.enums import ExtractionStatus, JobStatus, MatchClassification, ResultOutcome
-from app.services import sources
+from app.services import meaning, sources
 from app.services.files import count_words
 
 log = logging.getLogger(__name__)
@@ -214,6 +214,13 @@ def _similarity(db: Session, job: AnalysisJob, document: ExtractedDocument) -> N
 
     job_id = job.id
     result = engine.compare(document, compared(), lambda: _cancel_requested(db, job_id))
+    reworded, meaning_coverage = _paraphrases(db, document, result)
+    if meaning_coverage:
+        limitations = limitations - {"reworded"} | {"paraphrase_uncertain"}
+        if job.options.get("compare_own"):
+            limitations.add("paraphrase_library_only")
+    if _cancel_requested(db, job_id):
+        raise engine.Cancelled
     outcome = ResultOutcome.conclusive
     if not library and not counts["own"]:
         outcome = ResultOutcome.unavailable
@@ -239,6 +246,7 @@ def _similarity(db: Session, job: AnalysisJob, document: ExtractedDocument) -> N
             "library_compared": counts["library"],
             "own_requested": bool(job.options.get("compare_own")),
             "own_compared": counts["own"],
+            "paraphrase": meaning_coverage,
         },
     )
     db.add(row)
@@ -246,7 +254,48 @@ def _similarity(db: Session, job: AnalysisJob, document: ExtractedDocument) -> N
     if outcome is ResultOutcome.conclusive:
         library_ids = {str(i) for i in candidate_ids}
         db.add_all(_match_row(job.organisation_id, row.id, f, library_ids) for f in result.findings)
+        db.add_all(_paraphrase_row(job.organisation_id, row.id, p) for p in reworded)
     db.commit()
+
+
+def _paraphrases(
+    db: Session, document: ExtractedDocument, result: engine.Result
+) -> tuple[list[paraphrase.Paraphrase], dict | None]:
+    """Findings and what was searched, or None if paraphrase detection could not run."""
+    embed = meaning.embedder()
+    documents = meaning.searchable(db)
+    if (
+        embed is None
+        or not documents
+        or document.language != "en"
+        or result.word_count < engine.MIN_DOCUMENT_WORDS
+    ):
+        return [], None
+    found = paraphrase.find(
+        document,
+        lambda texts: meaning.nearest(db, embed(texts)),
+        [(f.char_start, f.char_end) for f in result.findings],
+    )
+    return found, {"documents": documents, "model": embedding.MODEL, "engine_version": paraphrase.VERSION}
+
+
+def _paraphrase_row(organisation_id: uuid.UUID, result_id: uuid.UUID, p: paraphrase.Paraphrase) -> SimilarityMatch:
+    return SimilarityMatch(
+        organisation_id=organisation_id,
+        result_id=result_id,
+        source_id=uuid.UUID(p.source_id),
+        classification=MatchClassification.potential_paraphrase,
+        char_start=p.char_start,
+        char_end=p.char_end,
+        source_char_start=p.source_char_start,
+        source_char_end=p.source_char_end,
+        runs=[],
+        matched_words=p.words,
+        strength=round(min(p.similarity, 1), 4),
+        is_cited=p.cited,
+        is_quoted=p.quoted,
+        is_common=False,
+    )
 
 
 def _match_row(

@@ -1,4 +1,4 @@
-import type { Exclusions, Job, SimilarityMatch } from "@/types/api";
+import type { Exclusions, Job, Paraphrase, SimilarityMatch } from "@/types/api";
 
 export const defaultExclusions: Exclusions = {
   references: true,
@@ -59,10 +59,41 @@ export function positionConverter(text: string): (position: number) => number {
   return (p) => offsets[p] ?? at;
 }
 
-export type Passage = { start: number; end: number; exact: boolean; matches: SimilarityMatch[] };
+export type Kind = "exact" | "edited" | "reworded";
+export type Evidence = Omit<SimilarityMatch, "classification"> & { kind: Kind };
+export type Passage = { start: number; end: number; kind: Kind; matches: Evidence[] };
+
+export const kindNames: Record<Kind, string> = {
+  exact: "Word for word",
+  edited: "Lightly edited",
+  reworded: "Possible paraphrase",
+};
+
+/** Colour is backed by the line style, so the three kinds differ without colour too. */
+export const kindMarks: Record<Kind, string> = {
+  exact: "bg-blue-wash decoration-link",
+  edited: "bg-teal-wash decoration-teal decoration-dashed",
+  reworded: "bg-sunken decoration-ink-2 decoration-dotted",
+};
+
+const fromMatch = (m: SimilarityMatch): Evidence => ({ ...m, kind: m.classification === "exact" ? "exact" : "edited" });
+const fromParaphrase = (p: Paraphrase): Evidence => ({
+  ...p,
+  kind: "reworded",
+  strength: p.similarity,
+  identical: [],
+  common: false,
+});
+
+/** Passages in reading order. Paraphrases stay apart from shared wording, because they mean something different. */
+export function allPassages(matches: SimilarityMatch[], paraphrases: Paraphrase[]): Passage[] {
+  return [...toPassages(matches.map(fromMatch)), ...toPassages(paraphrases.map(fromParaphrase))].sort(
+    (a, b) => a.start - b.start,
+  );
+}
 
 /** Matches that overlap in the manuscript are one passage with several sources. */
-export function toPassages(matches: SimilarityMatch[]): Passage[] {
+function toPassages(matches: Evidence[]): Passage[] {
   const passages: Passage[] = [];
   for (const m of matches.filter((x) => x.included).sort((a, b) => a.char_start - b.char_start)) {
     const last = passages.at(-1);
@@ -70,12 +101,12 @@ export function toPassages(matches: SimilarityMatch[]): Passage[] {
       last.end = Math.max(last.end, m.char_end);
       last.matches.push(m);
     } else {
-      passages.push({ start: m.char_start, end: m.char_end, exact: false, matches: [m] });
+      passages.push({ start: m.char_start, end: m.char_end, kind: m.kind, matches: [m] });
     }
   }
   for (const p of passages) {
     p.matches.sort((a, b) => b.words - a.words);
-    p.exact = p.matches[0]!.classification === "exact";
+    p.kind = p.matches[0]!.kind;
   }
   return passages;
 }

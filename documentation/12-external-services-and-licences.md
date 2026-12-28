@@ -36,6 +36,7 @@ Before using a vendor, get in writing: no training on our text, deletion after p
 |---|---|
 | PyMuPDF, named in the brief | Offered under AGPL or a commercial licence. In a closed-source hosted service it needs the commercial one. Phase 1 uses **pypdfium2** instead, under permissive licences |
 | Model weights | The licence of the weights and of the training data both apply. Many research models forbid commercial use |
+| all-MiniLM-L6-v2, **in use** for paraphrase detection | [Apache 2.0](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2). Runs on our servers, using a copy [published by the Chroma project](https://github.com/chroma-core/chroma) and pinned by checksum. It was trained on many public datasets, and we have not reviewed their individual terms: include this in the legal review before launch |
 | GROBID, Apache Tika, Tesseract, spaCy | Understood to be permissively licensed; confirm the exact version and model when adopting |
 
 Run a licence scan in CI before launch.

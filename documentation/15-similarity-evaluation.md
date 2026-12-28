@@ -1,6 +1,6 @@
 # 15. Similarity evaluation
 
-Engine `overlap` 1.0.0, measured in December 2026 on openly licensed papers from PubMed Central. Raw results: [similarity](evaluations/similarity-1.0.0.json), [extraction](evaluations/extraction-1.0.0.json).
+Engines `overlap` 1.0.0 and `paraphrase` 1.0.0, measured in December 2026 on openly licensed papers from PubMed Central. Raw results: [similarity](evaluations/similarity-1.0.0.json), [paraphrase](evaluations/paraphrase-1.0.0.json), [extraction](evaluations/extraction-1.0.0.json).
 
 ## Finding copied passages
 
@@ -18,13 +18,34 @@ Passages from 200 source papers were planted in 40 other papers. "Edited" is the
 
 Without anything planted, 1.13% of a paper's words matched the library on average, in 4.7 matches. Most are standard phrases such as "was approved by the Ethics Committee of the". A figure of a few percent is therefore normal, and a larger library will raise it.
 
+## Finding reworded passages
+
+An AI model rewrote 16 passages of two or three sentences from open-access papers in its own words ([the texts](../datasets/paraphrase/README.md)). Each was planted in an unrelated paper.
+
+| Result | Passages |
+|---|---|
+| Original passage found | 13 of 16 |
+| Only another part of the right paper found | 2 of 16 |
+| Missed | 1 of 16 |
+| Found by matching wording | 0 of 16 |
+
+**This is a small, favourable test.** The same 16 passages were tried once while the rules were being chosen, and they were written by one AI model, not by people.
+
+Single reworded sentences are found far less often. In [ParaSCI](https://github.com/dqxiu/ParaSCI), whose sentence pairs were collected automatically and are not all true paraphrases, 18% (arXiv) and 37% (ACL) of the pairs that wording misses were close enough to be reported alone.
+
+**False alarms:** in 80 unrelated papers, not used to choose the rules, 0.8% of sentences were flagged. Half the papers had none and nine in ten had three or fewer. Most were routine statements about statistics, sequencing or genome structure, and author contributions. Mitochondrial genome reports, which all follow one pattern, produced many.
+
+On 12 papers, the database index gave the same findings as comparing with every stored sentence.
+
 ## Reading PDFs
 
 Compared with the publisher's own XML for 56 papers: no failures, half of the papers kept at least 98.5% of the words, and nine in ten kept at least 95.6%. The reference list was found in 54 of 56. Without it, references count as ordinary text and the result says so.
 
 ## Limits of this evidence
 
-- Edits were random word changes. People paraphrase differently, and paraphrase is not covered.
+- Edits were random word changes. People edit differently.
+- The paraphrase test used 92 papers as the library. A larger library gives more chances for a false alarm, and also makes routine sentences easier to recognise. The net effect has not been measured.
+- Translated text was not tested.
 - All papers are biomedical and in English.
 - Nobody has labelled real cases by hand, so there is no precision figure.
 - Accuracy for DOCX, ODT, RTF and LaTeX has not been measured.
@@ -43,4 +64,10 @@ uv run python scripts/evaluate_similarity.py --json ../documentation/evaluations
 uv run python scripts/evaluate_extraction.py --json ../documentation/evaluations/extraction-1.0.0.json
 ```
 
-Run both after any change to an engine, and raise its version if results change.
+```bash
+uv run python scripts/evaluate_paraphrase.py --json ../documentation/evaluations/paraphrase-1.0.0.json
+```
+
+Add `--parasci FOLDER` with a copy of ParaSCI for the single-sentence figures. It states no licence, so it is not included here.
+
+Run these after any change to an engine, and raise its version if results change.

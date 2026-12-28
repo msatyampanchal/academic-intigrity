@@ -30,7 +30,13 @@ Fill the source library. Until you do, similarity checks report that there is no
 docker compose exec api python -m app.cli ingest-pmc --start-after PMC10100 --limit 700
 ```
 
-It is safe to repeat. Allow about 100 MB of database space per 1,000 articles.
+It is safe to repeat. Then prepare the articles for paraphrase detection. Run this after every import; it continues where it stopped, and you can run several at once:
+
+```bash
+docker compose exec analysis python -m app.cli index-meaning
+```
+
+Allow about 450 MB of database space per 1,000 articles in total. The language model is downloaded when the image is built and checked against a fixed checksum, so running containers need no internet access for it.
 
 Administrators must turn on two-step verification under Settings → Security before the admin pages open.
 

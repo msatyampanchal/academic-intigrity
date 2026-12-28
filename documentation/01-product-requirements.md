@@ -49,7 +49,7 @@ Status: **Built** (Phase 1, tested) or the phase that delivers it. The original 
 | D1 | Upload PDF, DOCX, ODT, RTF, TXT, LaTeX or pasted text. Files are checked by content, not by name | Built |
 | D2 | Versions, duplicate warning, download by short-lived link, deletion that destroys the file | Built |
 | D3 | Text extraction with page and paragraph positions, sections, language, OCR | **Built**, except OCR |
-| S1 | Exact, near-exact, paraphrase and semantic matching with a source shown for every match | Exact and near-exact **built**; the rest open |
+| S1 | Exact, near-exact, paraphrase and semantic matching with a source shown for every match | **Built.** Paraphrase and semantic matching are one feature, listed apart from the percentage |
 | S2 | Exclusions (bibliography, quotes, cited text, small matches and others) with a recalculated score | **Built** |
 | S3 | Side-by-side comparison with highlights; every report lists what was and was not searched | **Built** |
 | S4 | Comparison with the user's own authorised documents | **Built** |

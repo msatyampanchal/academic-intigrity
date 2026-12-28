@@ -15,7 +15,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
-from app.schemas.analysis import ExclusionsIn, MatchOut, SimilarityOut
+from app.schemas.analysis import ExclusionsIn, MatchOut, ParaphraseOut, SimilarityOut
 
 NAVY, SLATE, LINE, WASH = (colors.HexColor(c) for c in ("#102A43", "#475569", "#CBD5E1", "#F1F5F9"))
 MAX_MATCHES = 200
@@ -108,9 +108,13 @@ def exclusion_text(ex: ExclusionsIn) -> str:
     return ", ".join(parts) if parts else "nothing"
 
 
-def render(info: ReportInfo, view: SimilarityOut, ex: ExclusionsIn, text_of: Callable[[MatchOut], str]) -> bytes:
+def render(
+    info: ReportInfo, view: SimilarityOut, ex: ExclusionsIn, text_of: Callable[[MatchOut | ParaphraseOut], str]
+) -> bytes:
     included = [m for m in view.matches if m.included]
-    listed = [s for s in view.sources if s.matches]
+    reworded = [p for p in view.paraphrases if p.included]
+    counted = [s for s in view.sources if s.matches]
+    listed = [s for s in view.sources if s.matches or s.paraphrases]
     number = {s.id: i for i, s in enumerate(listed, 1)}
     c = view.coverage
 
@@ -139,7 +143,18 @@ def render(info: ReportInfo, view: SimilarityOut, ex: ExclusionsIn, text_of: Cal
         _p(f"{view.percent}%", FIGURE),
         _p(
             f"of the words compared also appear, in the same order, in at least one source: "
-            f"{view.matched_words:,} words in {len(included)} matches from {len(listed)} sources."
+            f"{view.matched_words:,} words in {len(included)} matches from {len(counted)} sources."
+        ),
+        *(
+            [
+                Spacer(1, 4),
+                _p(
+                    f"{len(reworded)} more passage(s) may restate a source in other words. They are listed "
+                    "separately and are not part of the percentage."
+                ),
+            ]
+            if reworded
+            else []
         ),
         Spacer(1, 4),
         _p(
@@ -162,6 +177,11 @@ def render(info: ReportInfo, view: SimilarityOut, ex: ExclusionsIn, text_of: Cal
             f"The author's other manuscripts: {c.own_compared} compared."
             if c.own_requested
             else "The author's other manuscripts were not compared."
+        ),
+        _p(
+            f"Reworded passages were looked for in {c.paraphrase.documents:,} library documents."
+            if c.paraphrase
+            else "Reworded passages were not looked for."
         ),
         _p("Nothing else was searched: no websites, subscription databases or student papers."),
     ]
@@ -186,7 +206,15 @@ def render(info: ReportInfo, view: SimilarityOut, ex: ExclusionsIn, text_of: Cal
             Spacer(1, 4),
             _table(
                 [[_p(h, SMALL) for h in ("", "Source", "Words", "Share")]]
-                + [[_p(str(number[s.id])), _source(s), _p(f"{s.words:,}"), _p(f"{s.percent}%")] for s in listed],
+                + [
+                    [
+                        _p(str(number[s.id])),
+                        _source(s),
+                        _p(f"{s.words:,}" if s.matches else "Not counted"),
+                        _p(f"{s.percent}%" if s.matches else "–"),
+                    ]
+                    for s in listed
+                ],
                 [9, 125, 18, 18],
             ),
         ]
@@ -197,6 +225,21 @@ def render(info: ReportInfo, view: SimilarityOut, ex: ExclusionsIn, text_of: Cal
             story.append(
                 _p(f"The first {MAX_MATCHES} of {len(included)} matches are printed. All are counted and online.")
             )
+    if reworded:
+        story += [
+            _p("Possible paraphrases", H2),
+            _p(
+                "A language model judged these passages close in meaning to a source. It can be wrong, and "
+                "restating a cited source is normal. They are not part of the percentage.",
+                SMALL,
+            ),
+            Spacer(1, 4),
+        ]
+        story += [
+            _paraphrase(i, p, number[p.source_id], text_of(p)) for i, p in enumerate(reworded[:MAX_MATCHES], 1)
+        ]
+        if len(reworded) > MAX_MATCHES:
+            story.append(_p(f"The first {MAX_MATCHES} of {len(reworded)} are printed. All are online."))
     story += [
         _p("Method", H2),
         _p(
@@ -206,6 +249,19 @@ def render(info: ReportInfo, view: SimilarityOut, ex: ExclusionsIn, text_of: Cal
             "small edits are joined if at least 60% of the passage is identical. The percentage is the number of "
             "distinct words covered by a match, divided by the words compared. A word found in several sources "
             "counts once, and changed words are not counted."
+        ),
+        *(
+            [
+                Spacer(1, 4),
+                _p(
+                    f"Possible paraphrases: engine {c.paraphrase.engine_version}, model {c.paraphrase.model}, run on "
+                    "the platform's own servers. A sentence is listed if it is very close in meaning to a source "
+                    "and few sources resemble it, or if neighbouring sentences are both close to neighbouring "
+                    "sentences of one source."
+                ),
+            ]
+            if c.paraphrase
+            else []
         ),
         _p("Limitations", H2),
         *[_p(f"• {item.text}") for item in view.limitations],
@@ -261,13 +317,28 @@ def _match(i: int, m: MatchOut, source: int, text: str) -> KeepTogether:
         "common phrase" if m.common else "",
     ]
     own = [(a - m.char_start, b - m.char_start) for a, b in m.identical]
+    return _side_by_side(i, notes, source, _marked(text, own), _marked(m.source.text, m.source.identical))
+
+
+def _paraphrase(i: int, p: ParaphraseOut, source: int, text: str) -> KeepTogether:
+    notes = [
+        f"closeness in meaning {p.similarity:.2f}",
+        section_name(p.section),
+        f"page {p.page}" if p.page else "",
+        "in quotation marks" if p.quoted else "",
+        "citation nearby" if p.cited else "no citation nearby",
+    ]
+    return _side_by_side(i, notes, source, _marked(text, []), _marked(p.source.text, []))
+
+
+def _side_by_side(i: int, notes: list[str], source: int, ours: Paragraph, theirs: Paragraph) -> KeepTogether:
     return KeepTogether(
         [
             _p(f"{i}. " + " · ".join(n for n in notes if n), SMALL),
             Table(
                 [
                     [_p("Manuscript", SMALL), _p(f"Source {source}", SMALL)],
-                    [_marked(text, own), _marked(m.source.text, m.source.identical)],
+                    [ours, theirs],
                 ],
                 colWidths=[85 * mm, 85 * mm],
                 style=TableStyle(

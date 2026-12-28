@@ -17,6 +17,8 @@ uv run alembic upgrade head
 uv run python -m app.cli sync-rbac
 uv run python -m app.cli create-admin --email root@example.org --name "Root Admin"
 PYTHONPATH=. uv run python ../frontend/e2e/seed_library.py
+uv run python -m app.integrations.model var/models
+uv run python -m app.cli index-meaning
 uv run celery -A app.workers.celery_app worker -c 2 -Q celery,analysis -l WARNING &
 trap 'kill $(jobs -p) 2>/dev/null' EXIT
 uv run uvicorn app.main:app --port 8100 --no-access-log --proxy-headers

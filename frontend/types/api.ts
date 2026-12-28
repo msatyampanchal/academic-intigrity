@@ -31,6 +31,7 @@ export type Page<T> = { items: T[]; total: number; limit: number; offset: number
 export type Job = S["JobOut"];
 export type Similarity = S["SimilarityOut"];
 export type SimilarityMatch = S["MatchOut"];
+export type Paraphrase = S["ParaphraseOut"];
 export type SimilaritySource = S["SourceOut"];
 export type DocumentText = S["DocumentOut"];
 export type Library = S["LibraryOut"];

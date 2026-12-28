@@ -1205,6 +1205,8 @@ export interface components {
             own_requested: boolean;
             /** Own Compared */
             own_compared: number;
+            /** @description Null if paraphrases were not looked for */
+            paraphrase?: components["schemas"]["ParaphraseCoverageOut"] | null;
         };
         /** DashboardOut */
         DashboardOut: {
@@ -1878,6 +1880,50 @@ export interface components {
             /** Offset */
             offset: number;
         };
+        /** ParaphraseCoverageOut */
+        ParaphraseCoverageOut: {
+            /** Documents */
+            documents: number;
+            /** Model */
+            model: string;
+            /** Engine Version */
+            engine_version: string;
+        };
+        /**
+         * ParaphraseOut
+         * @description A passage close in meaning to a source. Never part of the percentage.
+         */
+        ParaphraseOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Source Id */
+            source_id: string;
+            /** Char Start */
+            char_start: number;
+            /** Char End */
+            char_end: number;
+            /** Words */
+            words: number;
+            /**
+             * Similarity
+             * @description Closeness in meaning from a model, 0 to 1. Not a probability.
+             */
+            similarity: number;
+            /** Section */
+            section: string;
+            /** Page */
+            page: number | null;
+            /** Quoted */
+            quoted: boolean;
+            /** Cited */
+            cited: boolean;
+            /** Included */
+            included: boolean;
+            source: components["schemas"]["ExcerptOut"];
+        };
         /** ProfileIn */
         ProfileIn: {
             /** Full Name */
@@ -2078,6 +2124,11 @@ export interface components {
             /** Matches */
             matches: components["schemas"]["MatchOut"][];
             /**
+             * Paraphrases
+             * @description Listed for reading. Not part of the percentage.
+             */
+            paraphrases: components["schemas"]["ParaphraseOut"][];
+            /**
              * Hidden Matches
              * @description Matches with manuscripts you may not open. Not counted here.
              */
@@ -2119,6 +2170,8 @@ export interface components {
             manuscript_id: string | null;
             /** Matches */
             matches: number;
+            /** Paraphrases */
+            paraphrases: number;
             /**
              * Words
              * @description Words covered by this source's included matches

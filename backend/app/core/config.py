@@ -37,6 +37,7 @@ class Settings(BaseSettings):
 
     max_upload_mb: int = 25
     max_pages: int = 1000
+    embedding_model_path: Path = Path("./var/models/all-MiniLM-L6-v2")
     clamav_host: str = ""
     clamav_port: int = 3310
 

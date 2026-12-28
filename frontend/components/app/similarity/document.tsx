@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import { type Passage, positionConverter, segments } from "@/services/similarity";
+import { kindMarks, kindNames, type Passage, positionConverter, segments } from "@/services/similarity";
 import { cn } from "@/services/utils";
 import type { DocumentText } from "@/types/api";
 
@@ -64,7 +64,7 @@ export function DocumentView({ doc, passages, selected, onSelect }: {
                         onClick={() => onSelect(x.i)}
                         className={cn(
                           "cursor-pointer rounded-sm px-0.5 text-ink underline decoration-1 underline-offset-4",
-                          x.exact ? "bg-blue-wash decoration-link" : "bg-teal-wash decoration-teal decoration-dashed",
+                          kindMarks[x.kind],
                           x.i === selected && "outline-2 outline-link",
                         )}
                       >
@@ -73,9 +73,9 @@ export function DocumentView({ doc, passages, selected, onSelect }: {
                           <button
                             type="button"
                             aria-pressed={x.i === selected}
-                            aria-label={`Passage ${x.i + 1}, ${x.exact ? "word for word" : "lightly edited"}`}
+                            aria-label={`Passage ${x.i + 1}, ${kindNames[x.kind].toLowerCase()}`}
                             onClick={() => onSelect(x.i)}
-                            className={cn("ml-1 rounded px-1 align-super font-sans text-[0.6875rem] leading-none font-semibold", x.exact ? "text-link" : "text-teal")}
+                            className={cn("ml-1 rounded px-1 align-super font-sans text-[0.6875rem] leading-none font-semibold", x.kind === "exact" ? "text-link" : x.kind === "edited" ? "text-teal" : "text-ink-2")}
                           >
                             {x.i + 1}
                           </button>

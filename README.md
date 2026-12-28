@@ -6,7 +6,7 @@ A confidential workspace that helps researchers, reviewers and editors check man
 
 **Phase 1 (foundation) is complete:** accounts, roles, organisations, encrypted manuscript storage, versions, retention, consent, audit log, dashboard and administration.
 
-**Phase 2 (similarity) is partly done:** text extraction, a library of openly licensed articles, exact and lightly edited matching, exclusions, a side-by-side view, and PDF reports that can be verified. Paraphrase detection and scanned documents are not done. See the [measured accuracy](documentation/15-similarity-evaluation.md) and the [roadmap](documentation/08-roadmap.md).
+**Phase 2 (similarity) is partly done:** text extraction, a library of openly licensed articles, exact and lightly edited matching, possible paraphrases (listed separately, never counted), exclusions, a side-by-side view, and PDF reports that can be verified. Scanned documents are not done. See the [measured accuracy](documentation/15-similarity-evaluation.md) and the [roadmap](documentation/08-roadmap.md).
 
 There are no AI-writing or citation results yet, and the product says so instead of showing sample figures.
 
@@ -26,7 +26,13 @@ Open http://localhost:3000. Emails, including the one that confirms your account
 
 ## Develop without containers
 
-Needs Python 3.12+ with [uv](https://docs.astral.sh/uv/), Node 22, PostgreSQL 16 with pgvector, and Redis. Adjust `.env` if yours are not on the default ports.
+Needs Python 3.12+ with [uv](https://docs.astral.sh/uv/), Node 22, PostgreSQL 16 with pgvector 0.7 or later, and Redis. Adjust `.env` if yours are not on the default ports.
+
+For paraphrase detection, download the language model once (83 MB), in `backend/`. Without it, checks run and say that reworded passages were not looked for:
+
+```bash
+uv run python -m app.integrations.model var/models
+```
 
 Terminal 1, in `backend/`:
 

@@ -18,7 +18,7 @@ GROUPS = {
     "Organisations": "organisations organisation_members organisation_member_roles organisation_invitations "
     "departments data_retention_settings",
     "Manuscripts": "manuscripts manuscript_versions document_sections document_chunks",
-    "Analysis": "analysis_jobs analysis_results source_documents source_passages similarity_matches "
+    "Analysis": "analysis_jobs analysis_results source_documents source_passages source_sentences similarity_matches "
     "ai_detection_results sentence_analysis",
     "Citations": "manuscript_references citations citation_verifications",
     "Peer review and reports": "reviewer_assignments peer_reviews reviewer_comments reports report_exports",

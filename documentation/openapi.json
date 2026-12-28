@@ -7786,6 +7786,17 @@
           "own_compared": {
             "type": "integer",
             "title": "Own Compared"
+          },
+          "paraphrase": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ParaphraseCoverageOut"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null if paraphrases were not looked for"
           }
         },
         "type": "object",
@@ -9483,6 +9494,106 @@
         ],
         "title": "Page[ReportOut]"
       },
+      "ParaphraseCoverageOut": {
+        "properties": {
+          "documents": {
+            "type": "integer",
+            "title": "Documents"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "documents",
+          "model",
+          "engine_version"
+        ],
+        "title": "ParaphraseCoverageOut"
+      },
+      "ParaphraseOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "source_id": {
+            "type": "string",
+            "title": "Source Id"
+          },
+          "char_start": {
+            "type": "integer",
+            "title": "Char Start"
+          },
+          "char_end": {
+            "type": "integer",
+            "title": "Char End"
+          },
+          "words": {
+            "type": "integer",
+            "title": "Words"
+          },
+          "similarity": {
+            "type": "number",
+            "title": "Similarity",
+            "description": "Closeness in meaning from a model, 0 to 1. Not a probability."
+          },
+          "section": {
+            "type": "string",
+            "title": "Section"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "quoted": {
+            "type": "boolean",
+            "title": "Quoted"
+          },
+          "cited": {
+            "type": "boolean",
+            "title": "Cited"
+          },
+          "included": {
+            "type": "boolean",
+            "title": "Included"
+          },
+          "source": {
+            "$ref": "#/components/schemas/ExcerptOut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "source_id",
+          "char_start",
+          "char_end",
+          "words",
+          "similarity",
+          "section",
+          "page",
+          "quoted",
+          "cited",
+          "included",
+          "source"
+        ],
+        "title": "ParaphraseOut",
+        "description": "A passage close in meaning to a source. Never part of the percentage."
+      },
       "ProfileIn": {
         "properties": {
           "full_name": {
@@ -9957,6 +10068,14 @@
             "type": "array",
             "title": "Matches"
           },
+          "paraphrases": {
+            "items": {
+              "$ref": "#/components/schemas/ParaphraseOut"
+            },
+            "type": "array",
+            "title": "Paraphrases",
+            "description": "Listed for reading. Not part of the percentage."
+          },
           "hidden_matches": {
             "type": "integer",
             "title": "Hidden Matches",
@@ -9993,6 +10112,7 @@
           "total_words",
           "sources",
           "matches",
+          "paraphrases",
           "hidden_matches",
           "sections",
           "coverage",
@@ -10110,6 +10230,10 @@
             "type": "integer",
             "title": "Matches"
           },
+          "paraphrases": {
+            "type": "integer",
+            "title": "Paraphrases"
+          },
           "words": {
             "type": "integer",
             "title": "Words",
@@ -10139,6 +10263,7 @@
           "is_retracted",
           "manuscript_id",
           "matches",
+          "paraphrases",
           "words",
           "percent",
           "excluded"

@@ -11,6 +11,7 @@ from app.models.analysis import (
     SimilarityMatch,
     SourceDocument,
     SourcePassage,
+    SourceSentence,
 )
 from app.models.base import Base
 from app.models.billing import CreditTransaction, Payment, Subscription, SubscriptionPlan
@@ -72,6 +73,7 @@ __all__ = [
     "SimilarityMatch",
     "SourceDocument",
     "SourcePassage",
+    "SourceSentence",
     "Subscription",
     "SubscriptionPlan",
     "SupportTicket",

@@ -3,6 +3,7 @@
 import uuid
 from datetime import date, datetime
 
+from pgvector.sqlalchemy import HALFVEC
 from sqlalchemy import (
     BigInteger,
     CheckConstraint,
@@ -91,6 +92,7 @@ class SourceDocument(IdMixin, TimestampMixin, Base):
     licence: Mapped[str | None] = mapped_column(String(120))
     retrieved_at: Mapped[datetime]
     is_retracted: Mapped[bool] = mapped_column(server_default=text("false"))
+    embedding_model: Mapped[str | None] = mapped_column(String(80))  # set once its sentences are stored
 
     __table_args__ = (
         UniqueConstraint("organisation_id", "provider", "external_id", postgresql_nulls_not_distinct=True),
@@ -108,6 +110,24 @@ class SourcePassage(IdMixin, Base):
     __table_args__ = (
         UniqueConstraint("source_id", "position"),
         Index(None, "fingerprints", postgresql_using="gin"),
+    )
+
+
+class SourceSentence(Base):
+    """Where a library sentence is in its source's text, and a vector for its meaning."""
+
+    __tablename__ = "source_sentences"
+
+    source_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("source_documents.id", ondelete="CASCADE"), primary_key=True
+    )
+    position: Mapped[int] = mapped_column(primary_key=True)
+    char_start: Mapped[int]
+    char_end: Mapped[int]
+    embedding: Mapped[list[float]] = mapped_column(HALFVEC(384))
+
+    __table_args__ = (
+        Index(None, "embedding", postgresql_using="hnsw", postgresql_ops={"embedding": "halfvec_cosine_ops"}),
     )
 
 
@@ -129,7 +149,8 @@ class SimilarityMatch(IdMixin, TenantMixin, Base):
     char_end: Mapped[int]
     source_char_start: Mapped[int]
     source_char_end: Mapped[int]
-    # [[word in manuscript, word in source, length], ...] for each identical run.
+    # [[word in manuscript, word in source, length], ...] for each identical run. Empty for a paraphrase, which
+    # is why it can never add to the percentage. `strength` is then closeness in meaning.
     runs: Mapped[list[list[int]]] = mapped_column(JSONB)
     matched_words: Mapped[int]
     strength: Mapped[float] = mapped_column(Numeric(5, 4))

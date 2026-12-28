@@ -47,7 +47,7 @@ export function StartCheck({ version, canCompareOwn, onStarted }: {
     <div className="space-y-4">
       <div className="max-w-prose space-y-2">
         <p>
-          The check looks for wording that is identical or lightly edited in the source library. It takes up to a minute for
+          The check looks for wording that is identical or lightly edited in the source library, and lists possible paraphrases separately. It takes up to a minute for
           a typical article.
         </p>
         {library.data && (

@@ -11,7 +11,7 @@ import { Alert, Card, CardHeader } from "@/components/ui/surface";
 import { useFormAction } from "@/hooks/use-form-action";
 import { useSession } from "@/hooks/use-session";
 import { api } from "@/services/api";
-import { defaultExclusions, exclusionQuery, sectionName, toPassages } from "@/services/similarity";
+import { allPassages, defaultExclusions, exclusionQuery, kindMarks, kindNames, sectionName } from "@/services/similarity";
 import { formatDate, formatDateTime, formatNumber, plural } from "@/services/utils";
 import type { DocumentText, Exclusions, Job, Report, Similarity } from "@/types/api";
 import { DocumentView } from "./document";
@@ -79,6 +79,12 @@ function Summary({ r, ex, setEx }: Edit) {
           one source: {plural(included, "match", "matches")} from {plural(r.sources.filter((s) => s.matches > 0).length, "source")}.
         </p>
         {changed && <p className="mt-1 text-ink-2">With nothing left out, the figure is {r.percent_before_exclusions}%.</p>}
+        {r.paraphrases.some((p) => p.included) && (
+          <p className="mt-1 max-w-prose">
+            {plural(r.paraphrases.filter((p) => p.included).length, "more passage")} may restate a source in other words. Not counted
+            in the figure.
+          </p>
+        )}
         <p className="mt-3 max-w-prose text-ink-2">
           This is not a finding of plagiarism. Shared wording can be quotation, standard phrasing, the author’s earlier work or
           coincidence. Read each passage in context.
@@ -189,17 +195,23 @@ export function DownloadReport({ id, variant = "secondary", size = "md", label }
 }
 
 function Findings({ r, children: text }: { r: Similarity; children: ReturnType<typeof useQuery<DocumentText>> }) {
-  const passages = useMemo(() => toPassages(r.matches), [r.matches]);
+  const [reworded, setReworded] = useState(true);
+  const possible = r.paraphrases.filter((p) => p.included).length;
+  const passages = useMemo(() => allPassages(r.matches, reworded ? r.paraphrases : []), [r, reworded]);
   // Kept as a position in the text, so changing what is left out does not lose the reader's place.
   const [place, setPlace] = useState(0);
   const found = passages.findIndex((p) => p.end > place);
   const selected = found < 0 ? passages.length - 1 : found;
   const select = (i: number) => setPlace(passages[i]!.start);
+  const toggle = possible > 0 && (
+    <Check checked={reworded} onChange={setReworded} label={`Show possible paraphrases (${possible})`} />
+  );
   if (passages.length === 0) {
     return (
       <Card>
         <CardHeader
           title="No shared passages"
+          action={toggle}
           description={r.matches.length > 0 ? "Every match is left out by your settings." : "Nothing in the sources compared shares eight or more words in a row with this text."}
         />
       </Card>
@@ -211,11 +223,17 @@ function Findings({ r, children: text }: { r: Similarity; children: ReturnType<t
         title="Passages in the text"
         description={
           <>
-            <span className="rounded-sm bg-blue-wash px-1 text-ink underline decoration-link underline-offset-4">Word for word</span> and{" "}
-            <span className="rounded-sm bg-teal-wash px-1 text-ink underline decoration-teal decoration-dashed underline-offset-4">lightly edited</span>.
-            Choose a number to see the source.
+            {(["exact", "edited", "reworded"] as const)
+              .filter((k) => k !== "reworded" || possible > 0)
+              .map((k) => (
+                <span key={k} className={`mr-2 inline-block rounded-sm px-1 text-ink underline underline-offset-4 ${kindMarks[k]}`}>
+                  {kindNames[k]}
+                </span>
+              ))}
+            <span className="block">Choose a number to see the source.</span>
           </>
         }
+        action={toggle}
       />
       <QueryView query={text} rows={8}>
         {(doc) => (
@@ -233,7 +251,7 @@ function Findings({ r, children: text }: { r: Similarity; children: ReturnType<t
 
 function Sources({ r, ex, setEx }: Edit) {
   const [all, setAll] = useState(false);
-  const listed = r.sources.filter((s) => s.matches > 0 || s.excluded);
+  const listed = r.sources.filter((s) => s.matches > 0 || s.paraphrases > 0 || s.excluded);
   const shown = all ? listed : listed.slice(0, 8);
   if (listed.length === 0) return null;
   return (
@@ -263,6 +281,8 @@ function Sources({ r, ex, setEx }: Edit) {
             <p className="text-right text-sm tabular-nums">
               {s.excluded ? (
                 "Left out"
+              ) : s.matches === 0 ? (
+                <span className="text-ink-2">Possible paraphrase</span>
               ) : (
                 <>
                   <span className="font-semibold">{s.percent}%</span>
@@ -338,6 +358,11 @@ function Coverage({ r }: { r: Similarity }) {
             {c.own_requested
               ? `The author’s other manuscripts: ${c.own_compared} compared.`
               : "The author’s other manuscripts were not compared."}
+          </li>
+          <li>
+            {c.paraphrase
+              ? `Reworded passages were looked for in ${plural(c.paraphrase.documents, "article")} (model ${c.paraphrase.model}, run on our own servers).`
+              : "Reworded passages were not looked for."}
           </li>
           <li>No websites, subscription databases or student papers were searched.</li>
         </ul>

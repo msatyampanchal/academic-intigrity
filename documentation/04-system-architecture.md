@@ -115,7 +115,22 @@ class Engine(Protocol):
 - With nothing to compare against the outcome is `unavailable`; under 100 words it is `inconclusive`. Neither has a percentage.
 - Comparing with the author's other manuscripts is optional and stays in the workspace. A reader who cannot open one of them sees only that a match was hidden.
 
-**Not built:** semantic (paraphrase) matching and OCR. When semantic matches arrive they will be listed apart from the percentage. Measured accuracy is in [document 15](15-similarity-evaluation.md).
+### Possible paraphrases
+
+A small language model turns each sentence into a vector; sentences with similar meaning get similar vectors. It runs inside the worker, so no text leaves the platform. Closeness alone would flag every routine sentence, so one of these must hold:
+
+| Rule | Closeness | Also required |
+|---|---|---|
+| Alone | At least 0.80 | At most 2 sources come within 0.70 |
+| Together | At least 0.70, for two sentences at most 2 apart | They resemble two different sentences of one source, at most 3 apart, and at least one of them resembles at most 3 sources |
+
+- **These passages never enter the percentage.** They are stored without identical words, and the score counts only identical words.
+- Passages already found by shared wording are not listed again. References and declarations (funding, ethics and similar) are skipped.
+- Only the source library is searched, not the author's other manuscripts, and only for English text.
+- Library vectors are stored. A manuscript's vectors stay in memory and are discarded, because a vector can reveal part of its text.
+- Without the model, or before the library is indexed, the check still runs and says that reworded passages were not looked for.
+
+**Not built:** OCR. Measured accuracy is in [document 15](15-similarity-evaluation.md).
 
 ## Decisions
 

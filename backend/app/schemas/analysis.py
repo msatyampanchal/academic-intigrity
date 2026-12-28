@@ -31,11 +31,18 @@ class LibraryOut(Out):
     updated_at: datetime
 
 
+class ParaphraseCoverageOut(Out):
+    documents: int
+    model: str
+    engine_version: str
+
+
 class CoverageOut(Out):
     library: list[LibraryOut]
     library_compared: int
     own_requested: bool
     own_compared: int
+    paraphrase: ParaphraseCoverageOut | None = Field(None, description="Null if paraphrases were not looked for")
 
 
 class LimitationOut(Out):
@@ -57,6 +64,7 @@ class SourceOut(Out):
     is_retracted: bool
     manuscript_id: uuid.UUID | None
     matches: int
+    paraphrases: int
     words: int = Field(description="Words covered by this source's included matches")
     percent: float
     excluded: bool
@@ -87,6 +95,23 @@ class MatchOut(Out):
     source: ExcerptOut
 
 
+class ParaphraseOut(Out):
+    """A passage close in meaning to a source. Never part of the percentage."""
+
+    id: uuid.UUID
+    source_id: str
+    char_start: int
+    char_end: int
+    words: int
+    similarity: float = Field(description="Closeness in meaning from a model, 0 to 1. Not a probability.")
+    section: str
+    page: int | None
+    quoted: bool
+    cited: bool
+    included: bool
+    source: ExcerptOut
+
+
 class SectionOut(Out):
     kind: str
     words: int
@@ -106,6 +131,7 @@ class SimilarityOut(Out):
     total_words: int
     sources: list[SourceOut]
     matches: list[MatchOut]
+    paraphrases: list[ParaphraseOut] = Field(description="Listed for reading. Not part of the percentage.")
     hidden_matches: int = Field(description="Matches with manuscripts you may not open. Not counted here.")
     sections: list[SectionOut]
     coverage: CoverageOut

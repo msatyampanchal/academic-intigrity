@@ -1,0 +1,114 @@
+[
+ {
+  "source": "PMC12000007.1",
+  "licence": "CC BY",
+  "doi": "10.3389/fgene.2025.1516626",
+  "original": "Under TEM, both groups of exosomes exhibited vesicle-like structures with a round or oval morphology (Figure 2A). NTA analysis further revealed that these exosomes had an average diameter of approximately 100 nm (Figure 2B). Western blot also confirmed that TSG101, CD9 and CD63 were positive in B7-H1high-Exo and B7-H1low-Exo (Figure 2C).",
+  "paraphrase": "Electron microscopy showed that exosomes from either group were vesicle-shaped, being oval or round. Their mean diameter was close to 100 nm according to nanoparticle tracking, and immunoblotting detected the markers CD9, CD63 and TSG101 in the high and low B7-H1 preparations alike."
+ },
+ {
+  "source": "PMC6500006.1",
+  "licence": "CC BY",
+  "doi": "10.1186/s12964-019-0349-z",
+  "original": "All compounds reduced the ZIKV yield significantly (Fig. 3), suggesting that ZIKV enters the Vero cells via the clathrin-dependent route, as reported for human cells [10]. Once in the endosomal hub, ZIKV has a plethora of pathways by which it can reach the site of fusion with the host cell membrane. Conditions within endosomal compartments differ with respect to lipid/protein content and pH.",
+  "paraphrase": "Every compound we tried caused a marked drop in the amount of Zika virus produced, which points to entry into Vero cells through clathrin-mediated uptake, just as others have described in human cells. After arriving in endosomes the virus can take many different routes to the membrane where fusion happens. These compartments are not alike: their acidity and their mix of proteins and lipids vary."
+ },
+ {
+  "source": "PMC11200008.1",
+  "licence": "CC BY",
+  "doi": "10.1002/advs.202309781",
+  "original": "In comparison to previous methods, this work has promising prospects for further developing the functional and miniaturized electronic devices that can adapt to numerous complicated remote sensing application scenarios without previous spectrometers. The GaTe0.5Se0.5 crystal was sintered through the chemical vapor transport (CVT) method. The precursors adopted were commercially available liquid gallium (99.999%, Alpha), tellurium powder (99.99%, Alpha), selenium powder (99.99%, Alpha), and iodine (99%, Alpha).",
+  "paraphrase": "Unlike earlier approaches, ours could help to build small, working electronics suited to many demanding remote-sensing tasks with no need for a separate spectrometer. We grew the GaTe0.5Se0.5 crystal by chemical vapour transport. Purchased high-purity gallium, tellurium, selenium and iodine served as starting materials."
+ },
+ {
+  "source": "PMC8900047.1",
+  "licence": "CC BY",
+  "doi": "10.2196/31813",
+  "original": "Visits to retail outlets began to decline again in late September but then began an upward trend starting on Thanksgiving weekend until the end of December. Retail social mobility values were the highest for cluster 0, followed by clusters 2 and 1, with cluster 3 having the lowest social mobility. Grocery and pharmacy mobility trends reflected those seen for retail social movements but were less pronounced (Figure 6).",
+  "paraphrase": "Late September brought another fall in trips to shops, but from Thanksgiving weekend numbers climbed until the year ended. Movement related to retail was greatest in cluster 0 and least in cluster 3, with 2 and 1 in between. Trips to pharmacies and supermarkets followed the same course, though the changes were smaller."
+ },
+ {
+  "source": "PMC10100003.1",
+  "licence": "CC BY",
+  "doi": "10.1111/gcb.16513",
+  "original": "We also report AGC change per process in Amazonia of each of the nine countries intersecting the Amazon biome (Figure 4, Table S3) and their land‐cover fractions (Figure S10). The net modelled change in carbon stocks is negative for all countries, except Venezuela and Guyana. In Brazil, a net loss of 1.05 ± 0.2 Pg C is found since 2011 and it accounts for 78.7% of gross Amazon losses.",
+  "paraphrase": "For the nine nations that share the Amazon biome, we also break down the change in above-ground carbon by process. According to the model, carbon stocks fell in all of them apart from Guyana and Venezuela. Brazil alone has lost about 1.05 Pg C since 2011, more than three quarters of the total loss across Amazonia."
+ },
+ {
+  "source": "PMC12000007.1",
+  "licence": "CC BY",
+  "doi": "10.3389/fgene.2025.1516626",
+  "original": "They later provided initial evidence that the co-stimulation of PD-1-negative T-cells influenced a local innate immune-driven inflammatory response, leading to hepatic IRI. Indeed, while disruption of PD-1 signaling exacerbated hepatocyte injury, the engagement of B7-H1 following intentional stimulation conferred protection against fulminant IRI through a localized IL-10-mediated mechanism. These findings indicate that the engagement of negative PD-1/B7-H1 signaling is essential for maintaining liver homeostasis during IR-induced hepatocyte injury (Ji et al., 2010).",
+  "paraphrase": "Early evidence from the same group suggested that stimulating T-cells lacking PD-1 shaped a local inflammatory reaction driven by innate immunity, which then caused reperfusion damage in the liver. Blocking PD-1 signals made injury to hepatocytes worse, whereas deliberately triggering B7-H1 protected the organ through locally produced IL-10. The inhibitory PD-1/B7-H1 pathway therefore appears vital for keeping the liver stable when ischaemia and reperfusion injure its cells."
+ },
+ {
+  "source": "PMC9500022.1",
+  "licence": "CC BY",
+  "doi": "10.1038/s41419-022-05251-4",
+  "original": "Sunitinib resistance decreased MCPIP1 expression at the protein level, increased the secretion of IL6 and IL8, and activated VEGFR2 independent of VEGF. The results obtained by our group show that MCPIP1 downregulation in ccRCC induces the secretion of IL6 and IL8, which stimulates the development of the tumor vasculature [31]. Thus, the observed increased levels of these cytokines in tumors and in ccRCC cell lines after sunitinib treatment are, at least in part, a result of the decrease in MCPIP1.",
+  "paraphrase": "When tumours became resistant to sunitinib, MCPIP1 protein fell, more IL6 and IL8 were released, and VEGFR2 was switched on without needing VEGF. Our group has shown that lower MCPIP1 in clear cell renal carcinoma prompts release of these two cytokines, which in turn promotes growth of blood vessels in the tumour. The higher cytokine levels seen after treatment with sunitinib can thus be explained, at least partly, by the loss of MCPIP1."
+ },
+ {
+  "source": "PMC11200000.1",
+  "licence": "CC BY",
+  "doi": "10.1002/advs.202308438",
+  "original": "The scRNA Dataset was preprocessed by scanpy (v1.9.1) with: filter_cells(min_counts = 100, min_cells = 3), highly_variable_genes(n_top_genes = 2000), pca(n_comps = 100), and neighbors(metric = ‘cosine’). The scATAC Dataset was preprocessed by scanpy with: filter_cells(min_counts = 100, min_cells = 3) then scglue (v 0.3.2) by lsi(n_components = 100, n_iter = 15). Guidance graph, model training and model fitting were performed by scglue with default parameters.",
+  "paraphrase": "We cleaned the single-cell RNA data in scanpy, dropping cells with under 100 counts, keeping the 2,000 most variable genes, and computing 100 principal components followed by a cosine-based neighbour graph. Chromatin accessibility data went through the same cell filter and were then reduced to 100 latent semantic components in scglue. We left scglue at its standard settings when building the guidance graph and training the model."
+ },
+ {
+  "source": "PMC12000007.1",
+  "licence": "CC BY",
+  "doi": "10.3389/fgene.2025.1516626",
+  "original": "To further explore the therapeutic potential of Exo in IRI, we conducted histological analyses. Post-IRI, the extent of renal injury was markedly diminished in the group treated with B7-H1low-Exo compared to the IRI control group (Figures 3C, D). Remarkably, mice administered with B7-H1high−Exo demonstrated a reduced injury area compared to those receiving B7-H1low-Exo.",
+  "paraphrase": "Tissue sections were examined to learn more about whether exosomes could treat ischaemia-reperfusion injury. Kidneys of animals given B7-H1low-Exo were damaged far less than those of untreated injured controls. Mice that received the B7-H1high version did even better, showing a smaller damaged area than the B7-H1low group."
+ },
+ {
+  "source": "PMC6500009.1",
+  "licence": "CC BY",
+  "doi": "10.1186/s12864-019-5685-2",
+  "original": "All analyzed breeds have a positive Tajima’s D (Additional file 1: Figure S4). As observed previously [24], the commercial European breeds have lower nucleotide diversity (average number of pairwise differences) relative to the African breeds (Fig. 2c). The Iberian breeds analyzed in this study have, overall, similar or higher values of nucleotide diversity compared to their European counterparts.",
+  "paraphrase": "Tajima's D was above zero in every breed we studied. In line with an earlier report, pigs of commercial European breeds differed from one another at fewer nucleotide positions than African pigs did. Nucleotide diversity in our Iberian breeds was generally equal to or greater than that of the other European ones."
+ },
+ {
+  "source": "PMC11200000.1",
+  "licence": "CC BY",
+  "doi": "10.1002/advs.202308438",
+  "original": "It is found that a TM4SF1‐positive cancer subpopulation (TPCS) can generate ITH in BLCA, evidenced by integrative single cell atlas analysis. Extensive profiling of the epigenome and transcriptome of all stages of BLCA revealed their evolutionary trajectories. Distinct ancestor cells gave rise to low‐grade noninvasive and high‐grade invasive BLCA.",
+  "paraphrase": "By integrating single-cell atlases, the authors show that heterogeneity within bladder tumours can arise from a group of cancer cells expressing TM4SF1. How these tumours evolve was traced by profiling gene expression and epigenetic marks at every stage. Low-grade non-invasive disease and high-grade invasive disease turned out to originate from different ancestral cells."
+ },
+ {
+  "source": "PMC6500000.1",
+  "licence": "CC BY",
+  "doi": "10.1186/s40425-019-0603-3",
+  "original": "He was able to complete the infusion and did not experience infusion reactions with subsequent avelumab treatments. Patient 2 demonstrated asymptomatic grade 2 leukopenia and neutropenia on clinical laboratory assessment after one dose of avelumab, and the decision was made to discontinue treatment. Leukocyte and neutrophil counts normalized within weeks without the use of systemic steroids.",
+  "paraphrase": "The infusion was finished, and later doses of avelumab caused him no further reactions. In the second patient, blood tests after a single dose showed moderate falls in neutrophils and white cells without symptoms, so the drug was stopped. Both counts returned to normal in a matter of weeks, and no systemic steroids were needed."
+ },
+ {
+  "source": "PMC6500000.1",
+  "licence": "CC BY",
+  "doi": "10.1186/s40425-019-0603-3",
+  "original": "Patients who did not demonstrate a PR after one course did not receive a second course. Following completion of treatment, all patients underwent surgical debridement of papillomas with standard-of-care techniques, and they returned to their referring otolaryngologist to resume standard-of-care treatment for their RRP. Avelumab was provided by EMD Serono through a Cooperative Research and Development Agreement with the NCI.",
+  "paraphrase": "A second course was withheld from anyone who had not achieved a partial response to the first. Once treatment ended, papillomas were surgically removed from every patient in the usual way, after which care of their respiratory papillomatosis went back to the ENT specialist who had referred them. EMD Serono supplied the avelumab under a research agreement with the NCI."
+ },
+ {
+  "source": "PMC11200002.1",
+  "licence": "CC BY",
+  "doi": "10.1002/advs.202309819",
+  "original": "DFT calculations clearly demonstrated that the effective interfacial interaction between the exsolved Ru nanoparticles and the TiN nanotubes lowered the d‐band center energy, which optimized the adsorption−desorption behavior of hydrogen. The Ru nanoparticles in the Ru‐exsolved TiN nanotube exhibited a smaller hydrogen binding energy, attesting to their superior HER performance compared to that of the Ru‐deposited homolog. Nitridation‐driven exsolution was effective in improving the electrochemical stability of the exsolved Ru metal nanoparticles, owing to strong interfacial chemical interactions with the embedded TiN matrix.",
+  "paraphrase": "According to density functional calculations, strong contact between the TiN nanotubes and the ruthenium particles that emerged from them shifted the d-band centre to lower energy, giving a better balance between hydrogen uptake and release. Hydrogen was bound less tightly by these particles, which explains why they evolved hydrogen better than ruthenium that had simply been deposited. Because the particles are anchored chemically in the TiN, forming them through nitridation also made them more durable during electrochemical use."
+ },
+ {
+  "source": "PMC6500008.1",
+  "licence": "CC BY",
+  "doi": "10.1186/s12885-019-5613-5",
+  "original": "To avoid duplicate counting of surveillance tests, claims had to be separated by ≥30 days. We assessed adherence with surveillance tests up to 3 years post-treatment as this is the time period in which most recurrences occur [29]. In a given year, we defined adherence with a surveillance test as receiving the minimum number of recommended tests (Table 1) [5–7].",
+  "paraphrase": "Claims less than 30 days apart were not counted as separate surveillance tests, so that no test was counted twice. Follow-up covered the three years after treatment, when recurrence is most likely. A patient was considered adherent for a year if they had at least the recommended number of tests."
+ },
+ {
+  "source": "PMC12000012.1",
+  "licence": "CC BY",
+  "doi": "10.3389/fgene.2025.1528935",
+  "original": "In physiological conditions, ineffective erythropoiesis maintained a certain level, but in HAPC, it decreased significantly, reflecting reduced erythroblast apoptosis (Wang et al., 2018). EPO has been identified as a key driver of this phenotypic shift, reinforcing the hypothesis that pathological erythrocytosis arises from the superimposed effects of EPO signaling. The investigation of HAPC faces inherent challenges in animal models, where interspecies physiological disparities—particularly rodents’ elevated baseline erythrocyte counts and superior hypoxic adaptation—limit their capacity to distinguish pathological versus physiological responses.",
+  "paraphrase": "Some ineffective production of red cells is normal, but it dropped sharply in high-altitude polycythaemia, a sign that fewer erythroblasts were dying. Erythropoietin has emerged as a main cause of this change, which supports the view that excess red cells result from its added influence. Animal studies of the disease are difficult because rodents naturally have many red cells and cope better with low oxygen, so it is hard to tell disease from normal adaptation."
+ }
+]

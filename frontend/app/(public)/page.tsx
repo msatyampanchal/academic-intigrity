@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/surface";
 
 const modules = [
-  ["Similarity analysis", "Matched passages beside their sources, with a note of any citation nearby and what was searched. Paraphrase detection comes later.", "Available"],
+  ["Similarity analysis", "Matched passages beside their sources, with a note of any citation nearby and what was searched. Possible paraphrases are listed separately and never counted.", "Available"],
   ["AI-writing indicators", "Probabilistic signals with model version and error rates, or “inconclusive” when the evidence is thin.", "Planned"],
   ["Citation verification", "References checked against scholarly registries, including retractions.", "Planned"],
   ["Integrity and writing review", "Missing declarations, inconsistent numbers and unclear passages, each tied to a location.", "Planned"],
